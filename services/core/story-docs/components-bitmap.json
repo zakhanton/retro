@@ -1,0 +1,138 @@
+{
+  "components": {
+    "components-bitmap": {
+      "id": "components-bitmap",
+      "name": "Bitmap",
+      "path": "./src/components/Bitmap/Bitmap.stories.tsx",
+      "import": "import { Bitmap } from './Bitmap';",
+      "stories": {
+        "components-bitmap--default": {
+          "id": "components-bitmap--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Bitmap variant=\"photo\" shades={4} dot={2} className=\"h-96 w-52\" />\n);",
+          "template": [
+            "const Default = () => (\n  <Bitmap",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"photo\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shades",
+              "text": " shades={4}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "dot",
+              "text": " dot={2}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"h-96 w-52\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "shades",
+                "dot",
+                "className"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "warning": "Incomplete snippet: `...photosA.front` could not be resolved statically."
+        },
+        "components-bitmap--shades": {
+          "id": "components-bitmap--shades",
+          "name": "Shades",
+          "snippet": "const Shades = (args) => (\n  <div className=\"flex flex-wrap gap-xl\">\n    {([4, 3, 2] as const).map((shades) => (\n      <Bitmap key={shades} {...args} {...photosA.profile} shades={shades} />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Shades = (args) => (\n  <div className=\"flex flex-wrap gap-xl\">\n    {([4, 3, 2] as const).map((shades) => (\n      <Bitmap key={shades} {...args} {...photosA.profile} shades={shades} />\n    ))}\n  </div>\n);"
+          ],
+          "description": "Four, three and two shades.",
+          "warning": "Incomplete snippet: `...photosA.front` could not be resolved statically."
+        },
+        "components-bitmap--dots": {
+          "id": "components-bitmap--dots",
+          "name": "Dots",
+          "snippet": "const Dots = (args) => (\n  <div className=\"flex flex-wrap gap-xl\">\n    {([2, 4, 6] as const).map((dot) => (\n      <Bitmap key={dot} {...args} dot={dot} />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Dots = (args) => (\n  <div className=\"flex flex-wrap gap-xl\">\n    {([2, 4, 6] as const).map((dot) => (\n      <Bitmap key={dot} {...args} dot={dot} />\n    ))}\n  </div>\n);"
+          ],
+          "description": "Dots of 2, 4 and 6px. The system uses 2px, larger dots are for pictures that only set a mood.",
+          "warning": "Incomplete snippet: `...photosA.front` could not be resolved statically."
+        },
+        "components-bitmap--print": {
+          "id": "components-bitmap--print",
+          "name": "Print",
+          "snippet": "const Print = () => (\n  <div className=\"flex flex-wrap gap-xl\">\n    {prints.slice(0, 4).map((p) => (\n      <Bitmap key={p.label} src={p.src} alt={p.label} variant=\"print\" className=\"size-32\" />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Print = () => (\n  <div className=\"flex flex-wrap gap-xl\">\n    {prints.slice(0, 4).map((p) => (\n      <Bitmap key={p.label} src={p.src} alt={p.label} variant=\"print\" className=\"size-32\" />\n    ))}\n  </div>\n);"
+          ],
+          "description": "`print`: one ink on a transparent background.",
+          "warning": "Incomplete snippet: `...photosA.front` could not be resolved statically."
+        },
+        "components-bitmap--cyan": {
+          "id": "components-bitmap--cyan",
+          "name": "Cyan",
+          "snippet": "const Cyan = () => <div data-tone=\"cyan\">\n  <Bitmap variant=\"photo\" shades={4} dot={2} className=\"h-96 w-52\" />\n</div>;",
+          "template": [
+            "const Cyan = () => <div data-tone=\"cyan\">\n  <Bitmap",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"photo\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shades",
+              "text": " shades={4}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "dot",
+              "text": " dot={2}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"h-96 w-52\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "shades",
+                "dot",
+                "className"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</div>;"
+          ],
+          "description": "The same picture in the Cyan tone: the shades come from the tokens.",
+          "warning": "Incomplete snippet: `...photosA.front` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

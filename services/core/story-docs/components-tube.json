@@ -1,0 +1,132 @@
+{
+  "components": {
+    "components-tube": {
+      "id": "components-tube",
+      "name": "Tube",
+      "path": "./src/components/Tube/Tube.stories.tsx",
+      "import": "import { DataList } from '../DataList';\nimport { LedText } from '../LedText';\nimport { Tube } from './Tube';\nimport { record } from '../../docs/examples/caseFile';",
+      "stories": {
+        "components-tube--default": {
+          "id": "components-tube--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Tube>\n    <div className=\"flex h-full flex-col justify-center gap-xxl p-xxxl\">\n      <LedText board>Tube</LedText>\n      <DataList title={record.title} rows={record.rows.slice(0, 5)} />\n    </div>\n  </Tube>\n);",
+          "template": [
+            "const Default = () => (\n  <Tube",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"flex h-full flex-col justify-center gap-xxl p-xxxl\">\n      <LedText board>Tube</LedText>\n      <DataList title={record.title} rows={record.rows.slice(0, 5)} />\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Tube>\n);"
+          ]
+        },
+        "components-tube--cyan": {
+          "id": "components-tube--cyan",
+          "name": "Cyan",
+          "snippet": "const Cyan = () => (\n  <Tube tone=\"cyan\">\n    <div className=\"flex h-full flex-col justify-center gap-xxl p-xxxl\">\n      <LedText board>Tube</LedText>\n      <DataList title={record.title} rows={record.rows.slice(0, 5)} />\n    </div>\n  </Tube>\n);",
+          "template": [
+            "const Cyan = () => (\n  <Tube",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"cyan\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"flex h-full flex-col justify-center gap-xxl p-xxxl\">\n      <LedText board>Tube</LedText>\n      <DataList title={record.title} rows={record.rows.slice(0, 5)} />\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Tube>\n);"
+          ]
+        },
+        "components-tube--mono": {
+          "id": "components-tube--mono",
+          "name": "Mono",
+          "snippet": "const Mono = () => (\n  <Tube tone=\"mono\">\n    <div className=\"flex h-full flex-col justify-center gap-xxl p-xxxl\">\n      <LedText board>Tube</LedText>\n      <DataList title={record.title} rows={record.rows.slice(0, 5)} />\n    </div>\n  </Tube>\n);",
+          "template": [
+            "const Mono = () => (\n  <Tube",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"mono\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"flex h-full flex-col justify-center gap-xxl p-xxxl\">\n      <LedText board>Tube</LedText>\n      <DataList title={record.title} rows={record.rows.slice(0, 5)} />\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Tube>\n);"
+          ],
+          "description": "Mono: one hue from black to white."
+        },
+        "components-tube--empty": {
+          "id": "components-tube--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <Tube>{null}</Tube>;",
+          "template": [
+            "const Empty = () => <Tube",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "{null}"
+            },
+            "</Tube>;"
+          ],
+          "description": "Nothing on: the haze, the burned-in frames and the rim of the glass."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,86 @@
+{
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "name": "Button",
+      "path": "./src/components/Button/Button.stories.tsx",
+      "import": "import { Button, LetterChoice } from './Button';",
+      "stories": {
+        "components-button--default": {
+          "id": "components-button--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Button variant=\"primary\" size=\"m\">Open File</Button>;",
+          "template": [
+            "const Default = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"m\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Open File"
+            },
+            "</Button>;"
+          ]
+        },
+        "components-button--variants": {
+          "id": "components-button--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <div className=\"flex flex-wrap items-center gap-xl\">\n    <Button variant=\"primary\">Open File</Button>\n    <Button variant=\"secondary\">System</Button>\n    <Button variant=\"ghost\">Compare Scans</Button>\n  </div>\n);",
+          "template": [
+            "const Variants = () => (\n  <div className=\"flex flex-wrap items-center gap-xl\">\n    <Button variant=\"primary\">Open File</Button>\n    <Button variant=\"secondary\">System</Button>\n    <Button variant=\"ghost\">Compare Scans</Button>\n  </div>\n);"
+          ]
+        },
+        "components-button--sizes": {
+          "id": "components-button--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div className=\"flex flex-wrap items-center gap-xl\">\n    <Button size=\"s\">System</Button>\n    <Button size=\"m\">System</Button>\n    <div className=\"flex h-height3 border border-line pr-xxxl\">\n      <Button size=\"bar\">System</Button>\n    </div>\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div className=\"flex flex-wrap items-center gap-xl\">\n    <Button size=\"s\">System</Button>\n    <Button size=\"m\">System</Button>\n    <div className=\"flex h-height3 border border-line pr-xxxl\">\n      <Button size=\"bar\">System</Button>\n    </div>\n  </div>\n);"
+          ],
+          "description": "`s`, `m`, and `bar` inside a `height3` bar."
+        },
+        "components-button--disabled": {
+          "id": "components-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <div className=\"flex flex-wrap items-center gap-xl\">\n    <Button variant=\"primary\" disabled>Open File</Button>\n    <Button variant=\"secondary\" disabled>System</Button>\n    <Button variant=\"ghost\" disabled>Compare Scans</Button>\n  </div>\n);",
+          "template": [
+            "const Disabled = () => (\n  <div className=\"flex flex-wrap items-center gap-xl\">\n    <Button variant=\"primary\" disabled>Open File</Button>\n    <Button variant=\"secondary\" disabled>System</Button>\n    <Button variant=\"ghost\" disabled>Compare Scans</Button>\n  </div>\n);"
+          ]
+        },
+        "components-button--letter": {
+          "id": "components-button--letter",
+          "name": "Letter",
+          "snippet": "const Letter = () => <Letters />;",
+          "template": [
+            "const Letter = () => <Letters />;"
+          ],
+          "description": "`LetterChoice`: the selected letter has a frame and glows. Click a letter to change it."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

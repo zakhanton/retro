@@ -1,0 +1,348 @@
+{
+  "components": {
+    "templates-terminal": {
+      "id": "templates-terminal",
+      "path": "./src/templates/Terminal/Terminal.stories.tsx",
+      "name": "Terminal",
+      "description": "A program with a few pages: a menu that stays and content that scrolls.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Terminal",
+        "exportName": "Terminal",
+        "filePath": "src/templates/Terminal/Terminal.tsx",
+        "props": {
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"green\" | \"cyan\" | \"mono\"",
+              "value": [
+                {
+                  "value": "\"green\""
+                },
+                {
+                  "value": "\"cyan\""
+                },
+                {
+                  "value": "\"mono\""
+                }
+              ]
+            },
+            "description": "Color mode of the whole screen. Defaults to `green`.",
+            "defaultValue": {
+              "value": "'green'"
+            },
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/templates/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/templates/Terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "mark": {
+            "name": "mark",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Top left, a link: a word or two, or the `home` `Icon` with a label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/templates/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/templates/Terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "home": {
+            "name": "home",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Where the mark leads. Defaults to the first page.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/templates/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/templates/Terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Right end of the top bar: one or two `Button`s.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/templates/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/templates/Terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "pages": {
+            "name": "pages",
+            "required": true,
+            "type": {
+              "name": "MenuItem[]",
+              "element": {
+                "name": "MenuItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/templates/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/templates/Terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "page": {
+            "name": "page",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Id of the page in the menu that is open.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/templates/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/templates/Terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "contentKey": {
+            "name": "contentKey",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Changes when other content opens. The content then starts at its top. Defaults to `page`.",
+            "defaultValue": {
+              "value": "page"
+            },
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/templates/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/templates/Terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Under the menu on a wide screen: a few short lines, such as a status.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/templates/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/templates/Terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/templates/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/templates/Terminal/Terminal.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tone": {
+          "name": "tone",
+          "description": "Color mode of the whole screen. Defaults to `green`.",
+          "type": {
+            "required": false,
+            "raw": "\"green\" | \"cyan\" | \"mono\"",
+            "name": "enum",
+            "value": [
+              "green",
+              "cyan",
+              "mono"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"green\" | \"cyan\" | \"mono\""
+            },
+            "defaultValue": {
+              "summary": "'green'"
+            }
+          }
+        },
+        "mark": {
+          "name": "mark",
+          "description": "Top left, a link: a word or two, or the `home` `Icon` with a label.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "home": {
+          "name": "home",
+          "description": "Where the mark leads. Defaults to the first page.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Right end of the top bar: one or two `Button`s.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "pages": {
+          "name": "pages",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "MenuItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MenuItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "MenuItem[]"
+            }
+          }
+        },
+        "page": {
+          "name": "page",
+          "description": "Id of the page in the menu that is open.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "contentKey": {
+          "name": "contentKey",
+          "description": "Changes when other content opens. The content then starts at its top. Defaults to `page`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "page"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "Under the menu on a wide screen: a few short lines, such as a status.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

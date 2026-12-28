@@ -1,0 +1,118 @@
+{
+  "components": {
+    "components-photoframe": {
+      "id": "components-photoframe",
+      "path": "./src/components/PhotoFrame/PhotoFrame.stories.tsx",
+      "name": "PhotoFrame",
+      "description": "Front and side photo in the slide mount of the scanner.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PhotoFrame",
+        "exportName": "PhotoFrame",
+        "filePath": "src/components/PhotoFrame/PhotoFrame.tsx",
+        "props": {
+          "front": {
+            "name": "front",
+            "required": true,
+            "type": {
+              "name": "Photo"
+            },
+            "description": "Front view, at the left.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhotoFrameProps",
+              "fileName": "src/components/PhotoFrame/PhotoFrame.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhotoFrameProps",
+                "fileName": "src/components/PhotoFrame/PhotoFrame.tsx"
+              }
+            ]
+          },
+          "profile": {
+            "name": "profile",
+            "required": true,
+            "type": {
+              "name": "Photo"
+            },
+            "description": "Side view, facing right.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhotoFrameProps",
+              "fileName": "src/components/PhotoFrame/PhotoFrame.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhotoFrameProps",
+                "fileName": "src/components/PhotoFrame/PhotoFrame.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Sets the height: the photos fill it and are cropped at the bottom.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhotoFrameProps",
+              "fileName": "src/components/PhotoFrame/PhotoFrame.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhotoFrameProps",
+                "fileName": "src/components/PhotoFrame/PhotoFrame.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "front": {
+          "name": "front",
+          "description": "Front view, at the left.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Photo"
+          },
+          "table": {
+            "type": {
+              "summary": "Photo"
+            }
+          }
+        },
+        "profile": {
+          "name": "profile",
+          "description": "Side view, facing right.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Photo"
+          },
+          "table": {
+            "type": {
+              "summary": "Photo"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Sets the height: the photos fill it and are cropped at the bottom.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "components": {
+    "components-panel": {
+      "id": "components-panel",
+      "path": "./src/components/Panel/Panel.stories.tsx",
+      "name": "Panel",
+      "description": "An area of the screen, with an optional vertical tab.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Panel",
+        "exportName": "Panel",
+        "filePath": "src/components/Panel/Panel.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PanelProps",
+              "fileName": "src/components/Panel/Panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PanelProps",
+                "fileName": "src/components/Panel/Panel.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"plain\" | \"lit\" | \"sunken\"",
+              "value": [
+                {
+                  "value": "\"plain\""
+                },
+                {
+                  "value": "\"lit\""
+                },
+                {
+                  "value": "\"sunken\""
+                }
+              ]
+            },
+            "description": "`plain` no fill (default), `lit` dots of light at its edges, for the record, `sunken` the darkest fill with an outline, for running text.",
+            "defaultValue": {
+              "value": "'plain'"
+            },
+            "parent": {
+              "name": "PanelProps",
+              "fileName": "src/components/Panel/Panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PanelProps",
+                "fileName": "src/components/Panel/Panel.tsx"
+              }
+            ]
+          },
+          "tab": {
+            "name": "tab",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Vertical tab at the top left, one short word in Title Case.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PanelProps",
+              "fileName": "src/components/Panel/Panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PanelProps",
+                "fileName": "src/components/Panel/Panel.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the panel, for screen readers. Defaults to `tab`.",
+            "defaultValue": {
+              "value": "tab"
+            },
+            "parent": {
+              "name": "PanelProps",
+              "fileName": "src/components/Panel/Panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PanelProps",
+                "fileName": "src/components/Panel/Panel.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PanelProps",
+              "fileName": "src/components/Panel/Panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PanelProps",
+                "fileName": "src/components/Panel/Panel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`plain` no fill (default), `lit` dots of light at its edges, for the record, `sunken` the darkest fill with an outline, for running text.",
+          "type": {
+            "required": false,
+            "raw": "\"plain\" | \"lit\" | \"sunken\"",
+            "name": "enum",
+            "value": [
+              "plain",
+              "lit",
+              "sunken"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"plain\" | \"lit\" | \"sunken\""
+            },
+            "defaultValue": {
+              "summary": "'plain'"
+            }
+          }
+        },
+        "tab": {
+          "name": "tab",
+          "description": "Vertical tab at the top left, one short word in Title Case.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Name of the panel, for screen readers. Defaults to `tab`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "tab"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

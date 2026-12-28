@@ -1,0 +1,328 @@
+{
+  "components": {
+    "components-checkbox": {
+      "id": "components-checkbox",
+      "path": "./src/components/Checkbox/Checkbox.stories.tsx",
+      "name": "Checkbox",
+      "description": "A box with four marks: empty, checked, struck out or crossed in red.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Checkbox",
+        "exportName": "Checkbox",
+        "filePath": "src/components/Checkbox/Checkbox.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "What is checked, Title Case. Not shown: it is the tooltip and the accessible name.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "mark": {
+            "name": "mark",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"open\" | \"slash\" | \"cross\" | \"check\"",
+              "value": [
+                {
+                  "value": "\"open\""
+                },
+                {
+                  "value": "\"slash\""
+                },
+                {
+                  "value": "\"cross\""
+                },
+                {
+                  "value": "\"check\""
+                }
+              ]
+            },
+            "description": "Mark in the box, when the parent keeps it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "defaultMark": {
+            "name": "defaultMark",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"open\" | \"slash\" | \"cross\" | \"check\"",
+              "value": [
+                {
+                  "value": "\"open\""
+                },
+                {
+                  "value": "\"slash\""
+                },
+                {
+                  "value": "\"cross\""
+                },
+                {
+                  "value": "\"check\""
+                }
+              ]
+            },
+            "description": "First mark, when the checkbox keeps it itself. Defaults to `open`.",
+            "defaultValue": {
+              "value": "'open'"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "onMarkChange": {
+            "name": "onMarkChange",
+            "required": false,
+            "type": {
+              "name": "(mark: MarkType) => void"
+            },
+            "description": "Called with the next mark on every click.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "marks": {
+            "name": "marks",
+            "required": false,
+            "type": {
+              "name": "MarkType[]",
+              "element": {
+                "name": "enum",
+                "raw": "\"check\" | \"cross\" | \"open\" | \"slash\"",
+                "value": [
+                  {
+                    "value": "\"check\""
+                  },
+                  {
+                    "value": "\"cross\""
+                  },
+                  {
+                    "value": "\"open\""
+                  },
+                  {
+                    "value": "\"slash\""
+                  }
+                ]
+              }
+            },
+            "description": "Marks a click goes through, in order. Defaults to open, check, slash, cross.",
+            "defaultValue": {
+              "value": "['open', 'check', 'slash', 'cross']"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows the mark without letting people change it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/Checkbox.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "What is checked, Title Case. Not shown: it is the tooltip and the accessible name.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "mark": {
+          "name": "mark",
+          "description": "Mark in the box, when the parent keeps it.",
+          "type": {
+            "required": false,
+            "raw": "\"open\" | \"slash\" | \"cross\" | \"check\"",
+            "name": "enum",
+            "value": [
+              "open",
+              "slash",
+              "cross",
+              "check"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"open\" | \"slash\" | \"cross\" | \"check\""
+            }
+          }
+        },
+        "defaultMark": {
+          "name": "defaultMark",
+          "description": "First mark, when the checkbox keeps it itself. Defaults to `open`.",
+          "type": {
+            "required": false,
+            "raw": "\"open\" | \"slash\" | \"cross\" | \"check\"",
+            "name": "enum",
+            "value": [
+              "open",
+              "slash",
+              "cross",
+              "check"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"open\" | \"slash\" | \"cross\" | \"check\""
+            },
+            "defaultValue": {
+              "summary": "'open'"
+            }
+          }
+        },
+        "onMarkChange": {
+          "name": "onMarkChange",
+          "description": "Called with the next mark on every click.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(mark: MarkType) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(mark: MarkType) => void"
+            }
+          }
+        },
+        "marks": {
+          "name": "marks",
+          "description": "Marks a click goes through, in order. Defaults to open, check, slash, cross.",
+          "type": {
+            "required": false,
+            "raw": "MarkType[]",
+            "name": "array",
+            "value": {
+              "raw": "\"check\" | \"cross\" | \"open\" | \"slash\"",
+              "name": "enum",
+              "value": [
+                "check",
+                "cross",
+                "open",
+                "slash"
+              ]
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "MarkType[]"
+            },
+            "defaultValue": {
+              "summary": "['open', 'check', 'slash', 'cross']"
+            }
+          }
+        },
+        "readOnly": {
+          "name": "readOnly",
+          "description": "Shows the mark without letting people change it.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

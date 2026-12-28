@@ -1,0 +1,293 @@
+{
+  "components": {
+    "components-bitmap": {
+      "id": "components-bitmap",
+      "path": "./src/components/Bitmap/Bitmap.stories.tsx",
+      "name": "Bitmap",
+      "description": "A picture made of dots. Drawn for the size it is shown at, so a dot is never stretched.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Bitmap",
+        "exportName": "Bitmap",
+        "filePath": "src/components/Bitmap/Bitmap.tsx",
+        "props": {
+          "src": {
+            "name": "src",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "A picture for `photo` (its colors are read as shades of gray), a picture with a transparent background for `print`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BitmapProps",
+              "fileName": "src/components/Bitmap/Bitmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BitmapProps",
+                "fileName": "src/components/Bitmap/Bitmap.tsx"
+              }
+            ]
+          },
+          "alt": {
+            "name": "alt",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "What the picture shows: \"Right profile\". Leave it empty for decoration.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BitmapProps",
+              "fileName": "src/components/Bitmap/Bitmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BitmapProps",
+                "fileName": "src/components/Bitmap/Bitmap.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"photo\" | \"print\"",
+              "value": [
+                {
+                  "value": "\"photo\""
+                },
+                {
+                  "value": "\"print\""
+                }
+              ]
+            },
+            "description": "`photo` (default): shades of the `photo` colors, fills its box from the top. `print`: one ink, the `scan` color, fits into its box.",
+            "defaultValue": {
+              "value": "'photo'"
+            },
+            "parent": {
+              "name": "BitmapProps",
+              "fileName": "src/components/Bitmap/Bitmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BitmapProps",
+                "fileName": "src/components/Bitmap/Bitmap.tsx"
+              }
+            ]
+          },
+          "shades": {
+            "name": "shades",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "2 | 3 | 4",
+              "value": [
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                }
+              ]
+            },
+            "description": "Shades of a photo. 4 (default) reads best, 2 is the harshest.",
+            "defaultValue": {
+              "value": "4"
+            },
+            "parent": {
+              "name": "BitmapProps",
+              "fileName": "src/components/Bitmap/Bitmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BitmapProps",
+                "fileName": "src/components/Bitmap/Bitmap.tsx"
+              }
+            ]
+          },
+          "dot": {
+            "name": "dot",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "2 | 4 | 6 | 8 | 12 | 16 | 24",
+              "value": [
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "6"
+                },
+                {
+                  "value": "8"
+                },
+                {
+                  "value": "12"
+                },
+                {
+                  "value": "16"
+                },
+                {
+                  "value": "24"
+                }
+              ]
+            },
+            "description": "Size of a dot in px. 2 (default) is the dot of the whole system. The largest ones are for a picture that is still coming in.",
+            "defaultValue": {
+              "value": "2"
+            },
+            "parent": {
+              "name": "BitmapProps",
+              "fileName": "src/components/Bitmap/Bitmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BitmapProps",
+                "fileName": "src/components/Bitmap/Bitmap.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Sets the size of the box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BitmapProps",
+              "fileName": "src/components/Bitmap/Bitmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BitmapProps",
+                "fileName": "src/components/Bitmap/Bitmap.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "src": {
+          "name": "src",
+          "description": "A picture for `photo` (its colors are read as shades of gray), a picture with a transparent background for `print`.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "alt": {
+          "name": "alt",
+          "description": "What the picture shows: \"Right profile\". Leave it empty for decoration.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`photo` (default): shades of the `photo` colors, fills its box from the top. `print`: one ink, the `scan` color, fits into its box.",
+          "type": {
+            "required": false,
+            "raw": "\"photo\" | \"print\"",
+            "name": "enum",
+            "value": [
+              "photo",
+              "print"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"photo\" | \"print\""
+            },
+            "defaultValue": {
+              "summary": "'photo'"
+            }
+          }
+        },
+        "shades": {
+          "name": "shades",
+          "description": "Shades of a photo. 4 (default) reads best, 2 is the harshest.",
+          "type": {
+            "required": false,
+            "raw": "2 | 3 | 4",
+            "name": "enum",
+            "value": [
+              2,
+              3,
+              4
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "2 | 3 | 4"
+            },
+            "defaultValue": {
+              "summary": "4"
+            }
+          }
+        },
+        "dot": {
+          "name": "dot",
+          "description": "Size of a dot in px. 2 (default) is the dot of the whole system. The largest ones are for a picture that is still coming in.",
+          "type": {
+            "required": false,
+            "raw": "2 | 4 | 6 | 8 | 12 | 16 | 24",
+            "name": "enum",
+            "value": [
+              2,
+              4,
+              6,
+              8,
+              12,
+              16,
+              24
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "2 | 4 | 6 | 8 | 12 | 16 | 24"
+            },
+            "defaultValue": {
+              "summary": "2"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Sets the size of the box.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

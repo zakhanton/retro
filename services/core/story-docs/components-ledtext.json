@@ -1,0 +1,125 @@
+{
+  "components": {
+    "components-ledtext": {
+      "id": "components-ledtext",
+      "name": "LedText",
+      "path": "./src/components/LedText/LedText.stories.tsx",
+      "import": "import { LedText } from './LedText';",
+      "stories": {
+        "components-ledtext--default": {
+          "id": "components-ledtext--default",
+          "name": "Default",
+          "snippet": "const Default = () => <LedText as=\"p\">Zero Day</LedText>;",
+          "template": [
+            "const Default = () => <LedText",
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"p\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Zero Day"
+            },
+            "</LedText>;"
+          ]
+        },
+        "components-ledtext--board": {
+          "id": "components-ledtext--board",
+          "name": "Board",
+          "snippet": "const Board = () => <LedText as=\"p\" board>Zero Day</LedText>;",
+          "template": [
+            "const Board = () => <LedText",
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"p\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "board",
+              "text": " board",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "board",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Zero Day"
+            },
+            "</LedText>;"
+          ],
+          "description": "With `board` the lights that are off show too."
+        },
+        "components-ledtext--keep-case": {
+          "id": "components-ledtext--keep-case",
+          "name": "Keep Case",
+          "snippet": "const KeepCase = () => <LedText as=\"p\" keepCase>sRE</LedText>;",
+          "template": [
+            "const KeepCase = () => <LedText",
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"p\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "keepCase",
+              "text": " keepCase",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "keepCase",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "sRE"
+            },
+            "</LedText>;"
+          ],
+          "description": "A name that keeps its small letters."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

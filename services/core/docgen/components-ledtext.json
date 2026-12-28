@@ -1,0 +1,207 @@
+{
+  "components": {
+    "components-ledtext": {
+      "id": "components-ledtext",
+      "path": "./src/components/LedText/LedText.stories.tsx",
+      "name": "LedText",
+      "description": "A title made of separate lights, like the board of a station. From 80px down to 30px as the container gets narrower.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "LedText",
+        "exportName": "LedText",
+        "filePath": "src/components/LedText/LedText.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "One or two short words per line. Shown in capitals.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LedTextProps",
+              "fileName": "src/components/LedText/LedText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LedTextProps",
+                "fileName": "src/components/LedText/LedText.tsx"
+              }
+            ]
+          },
+          "board": {
+            "name": "board",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows the lights that are off behind the letters, across the whole width.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LedTextProps",
+              "fileName": "src/components/LedText/LedText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LedTextProps",
+                "fileName": "src/components/LedText/LedText.tsx"
+              }
+            ]
+          },
+          "keepCase": {
+            "name": "keepCase",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "For a name that is written its own way, such as `sRE`: no capitals.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LedTextProps",
+              "fileName": "src/components/LedText/LedText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LedTextProps",
+                "fileName": "src/components/LedText/LedText.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"h1\" | \"h2\" | \"p\" | \"span\"",
+              "value": [
+                {
+                  "value": "\"h1\""
+                },
+                {
+                  "value": "\"h2\""
+                },
+                {
+                  "value": "\"p\""
+                },
+                {
+                  "value": "\"span\""
+                }
+              ]
+            },
+            "description": "Heading level or plain text.",
+            "defaultValue": {
+              "value": "'h1'"
+            },
+            "parent": {
+              "name": "LedTextProps",
+              "fileName": "src/components/LedText/LedText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LedTextProps",
+                "fileName": "src/components/LedText/LedText.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LedTextProps",
+              "fileName": "src/components/LedText/LedText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LedTextProps",
+                "fileName": "src/components/LedText/LedText.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "One or two short words per line. Shown in capitals.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "board": {
+          "name": "board",
+          "description": "Shows the lights that are off behind the letters, across the whole width.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "keepCase": {
+          "name": "keepCase",
+          "description": "For a name that is written its own way, such as `sRE`: no capitals.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "Heading level or plain text.",
+          "type": {
+            "required": false,
+            "raw": "\"h1\" | \"h2\" | \"p\" | \"span\"",
+            "name": "enum",
+            "value": [
+              "h1",
+              "h2",
+              "p",
+              "span"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"h1\" | \"h2\" | \"p\" | \"span\""
+            },
+            "defaultValue": {
+              "summary": "'h1'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

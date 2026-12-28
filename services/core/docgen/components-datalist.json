@@ -1,0 +1,124 @@
+{
+  "components": {
+    "components-datalist": {
+      "id": "components-datalist",
+      "path": "./src/components/DataList/DataList.stories.tsx",
+      "name": "DataList",
+      "description": "The record: names on the left, values on the right, a line under every row.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DataList",
+        "exportName": "DataList",
+        "filePath": "src/components/DataList/DataList.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Title on the first line, such as the name on file.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataListProps",
+              "fileName": "src/components/DataList/DataList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataListProps",
+                "fileName": "src/components/DataList/DataList.tsx"
+              }
+            ]
+          },
+          "rows": {
+            "name": "rows",
+            "required": true,
+            "type": {
+              "name": "(DataRow | null)[]",
+              "element": {
+                "name": "DataRow | null"
+              }
+            },
+            "description": "Rows in order. `null` leaves a blank ruled line between two groups.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataListProps",
+              "fileName": "src/components/DataList/DataList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataListProps",
+                "fileName": "src/components/DataList/DataList.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataListProps",
+              "fileName": "src/components/DataList/DataList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataListProps",
+                "fileName": "src/components/DataList/DataList.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "Title on the first line, such as the name on file.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "Rows in order. `null` leaves a blank ruled line between two groups.",
+          "type": {
+            "required": true,
+            "raw": "(DataRow | null)[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DataRow | null"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "(DataRow | null)[]"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

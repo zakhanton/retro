@@ -1,0 +1,120 @@
+{
+  "components": {
+    "components-scanstrip": {
+      "id": "components-scanstrip",
+      "name": "ScanStrip",
+      "path": "./src/components/ScanStrip/ScanStrip.stories.tsx",
+      "import": "import { ScanStrip } from './ScanStrip';\nimport { prints } from '../../docs/examples/caseFile';",
+      "stories": {
+        "components-scanstrip--default": {
+          "id": "components-scanstrip--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ScanStrip scans={prints} label=\"Fingerprints\" />;",
+          "template": [
+            "const Default = () => <ScanStrip",
+            {
+              "kind": "attr",
+              "arg": "scans",
+              "text": " scans={prints}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Fingerprints\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "scans",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-scanstrip--selection": {
+          "id": "components-scanstrip--selection",
+          "name": "Selection",
+          "snippet": "const Selection = () => <Selectable />;",
+          "template": [
+            "const Selection = () => <Selectable />;"
+          ],
+          "description": "With `onSelect`: click a print to select it."
+        },
+        "components-scanstrip--cyan": {
+          "id": "components-scanstrip--cyan",
+          "name": "Cyan",
+          "snippet": "const Cyan = () => <div data-tone=\"cyan\" className=\"bg-surface p-xxl\">\n  <ScanStrip scans={prints} label=\"Fingerprints\" />\n</div>;",
+          "template": [
+            "const Cyan = () => <div data-tone=\"cyan\" className=\"bg-surface p-xxl\">\n  <ScanStrip",
+            {
+              "kind": "attr",
+              "arg": "scans",
+              "text": " scans={prints}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Fingerprints\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "scans",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</div>;"
+          ],
+          "description": "In the Cyan tone the same images are printed in its lighter ink."
+        },
+        "components-scanstrip--narrow": {
+          "id": "components-scanstrip--narrow",
+          "name": "Narrow",
+          "snippet": "const Narrow = () => <div className=\"@container w-96 max-w-full\">\n  <ScanStrip scans={prints} label=\"Fingerprints\" />\n</div>;",
+          "template": [
+            "const Narrow = () => <div className=\"@container w-96 max-w-full\">\n  <ScanStrip",
+            {
+              "kind": "attr",
+              "arg": "scans",
+              "text": " scans={prints}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Fingerprints\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "scans",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</div>;"
+          ],
+          "description": "Narrow (384px): five cells per row."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

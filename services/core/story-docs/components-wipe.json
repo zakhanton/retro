@@ -1,0 +1,73 @@
+{
+  "components": {
+    "components-wipe": {
+      "id": "components-wipe",
+      "name": "Wipe",
+      "path": "./src/components/Wipe/Wipe.stories.tsx",
+      "import": "import { Bitmap } from '../Bitmap';\nimport { Wipe } from './Wipe';\nimport { photosA } from '../../docs/examples/caseFile';",
+      "stories": {
+        "components-wipe--default": {
+          "id": "components-wipe--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Wipe\n    label=\"Show more of the coarse or of the fine picture\"\n    beforeLabel=\"Coarse\"\n    afterLabel=\"Fine\"\n    before={<Bitmap {...photosA.front} dot={8} className=\"h-96 w-full\" />}\n    after={<Bitmap {...photosA.front} className=\"h-96 w-full\" />}\n    className=\"max-w-width14\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Wipe",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Show more of the coarse or of the fine picture\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "beforeLabel",
+              "text": "\n    beforeLabel=\"Coarse\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "afterLabel",
+              "text": "\n    afterLabel=\"Fine\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "before",
+              "text": "\n    before={<Bitmap {...photosA.front} dot={8} className=\"h-96 w-full\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "after",
+              "text": "\n    after={<Bitmap {...photosA.front} className=\"h-96 w-full\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-width14\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "beforeLabel",
+                "afterLabel",
+                "before",
+                "after",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

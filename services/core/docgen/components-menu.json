@@ -1,0 +1,207 @@
+{
+  "components": {
+    "components-menu": {
+      "id": "components-menu",
+      "path": "./src/components/Menu/Menu.stories.tsx",
+      "name": "Menu",
+      "description": "The pages of a terminal. The current one is lit.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Menu",
+        "exportName": "Menu",
+        "filePath": "src/components/Menu/Menu.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the menu, for screen readers.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "MenuItem[]",
+              "element": {
+                "name": "MenuItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Id of the current page.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"list\" | \"bar\"",
+              "value": [
+                {
+                  "value": "\"list\""
+                },
+                {
+                  "value": "\"bar\""
+                }
+              ]
+            },
+            "description": "`list` (default): one under the other, with numbers. `bar`: next to each other, for the bottom of a phone.",
+            "defaultValue": {
+              "value": "'list'"
+            },
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Name of the menu, for screen readers.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "MenuItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MenuItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "MenuItem[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Id of the current page.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`list` (default): one under the other, with numbers. `bar`: next to each other, for the bottom of a phone.",
+          "type": {
+            "required": false,
+            "raw": "\"list\" | \"bar\"",
+            "name": "enum",
+            "value": [
+              "list",
+              "bar"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"list\" | \"bar\""
+            },
+            "defaultValue": {
+              "summary": "'list'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

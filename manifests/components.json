@@ -1,0 +1,228 @@
+{
+  "v": 1,
+  "components": {
+    "components-bitmap": {
+      "id": "components-bitmap",
+      "name": "Bitmap",
+      "description": "A picture made of dots. Drawn for the size it is shown at, so a dot is never stretched.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-bitmap.json#/components/components-bitmap"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-bitmap.json#/components/components-bitmap"
+      }
+    },
+    "components-button": {
+      "id": "components-button",
+      "name": "Button",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-button.json#/components/components-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-button.json#/components/components-button"
+      }
+    },
+    "components-checkbox": {
+      "id": "components-checkbox",
+      "name": "Checkbox",
+      "description": "A box with four marks: empty, checked, struck out or crossed in red.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-checkbox.json#/components/components-checkbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-checkbox.json#/components/components-checkbox"
+      }
+    },
+    "components-datalist": {
+      "id": "components-datalist",
+      "name": "DataList",
+      "description": "The record: names on the left, values on the right, a line under every row.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-datalist.json#/components/components-datalist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-datalist.json#/components/components-datalist"
+      }
+    },
+    "components-develop": {
+      "id": "components-develop",
+      "name": "Develop",
+      "description": "A picture that comes in as large dots when it is first in view, and ends as the original, with nothing on top of it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-develop.json#/components/components-develop"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-develop.json#/components/components-develop"
+      }
+    },
+    "components-dotchart": {
+      "id": "components-dotchart",
+      "name": "DotChart",
+      "description": "Small amounts, one block for each.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-dotchart.json#/components/components-dotchart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-dotchart.json#/components/components-dotchart"
+      }
+    },
+    "components-folder": {
+      "id": "components-folder",
+      "name": "Folder",
+      "description": "One piece of work as an office file: the back with its label and the ring for a finger, and the cover with a picture.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-folder.json#/components/components-folder"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-folder.json#/components/components-folder"
+      }
+    },
+    "components-formgrid": {
+      "id": "components-formgrid",
+      "name": "FormGrid",
+      "description": "Ruled form on 48 columns. Cells share their lines.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-formgrid.json#/components/components-formgrid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-formgrid.json#/components/components-formgrid"
+      }
+    },
+    "components-icon": {
+      "id": "components-icon",
+      "name": "Icon",
+      "description": "Icon drawn in dots. Takes the text color.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-icon.json#/components/components-icon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-icon.json#/components/components-icon"
+      }
+    },
+    "components-ledtext": {
+      "id": "components-ledtext",
+      "name": "LedText",
+      "description": "A title made of separate lights, like the board of a station. From 80px down to 30px as the container gets narrower.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-ledtext.json#/components/components-ledtext"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-ledtext.json#/components/components-ledtext"
+      }
+    },
+    "components-menu": {
+      "id": "components-menu",
+      "name": "Menu",
+      "description": "The pages of a terminal. The current one is lit.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-menu.json#/components/components-menu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-menu.json#/components/components-menu"
+      }
+    },
+    "components-panel": {
+      "id": "components-panel",
+      "name": "Panel",
+      "description": "An area of the screen, with an optional vertical tab.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-panel.json#/components/components-panel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-panel.json#/components/components-panel"
+      }
+    },
+    "components-photoframe": {
+      "id": "components-photoframe",
+      "name": "PhotoFrame",
+      "description": "Front and side photo in the slide mount of the scanner.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-photoframe.json#/components/components-photoframe"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-photoframe.json#/components/components-photoframe"
+      }
+    },
+    "components-plate": {
+      "id": "components-plate",
+      "name": "Plate",
+      "description": "A picture that develops from large dots when it comes into view. A click opens it in the enhancer.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-plate.json#/components/components-plate"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-plate.json#/components/components-plate"
+      }
+    },
+    "components-scanstrip": {
+      "id": "components-scanstrip",
+      "name": "ScanStrip",
+      "description": "A row of equal scan cells under a thin header, such as ten fingerprints.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-scanstrip.json#/components/components-scanstrip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-scanstrip.json#/components/components-scanstrip"
+      }
+    },
+    "components-timeline": {
+      "id": "components-timeline",
+      "name": "Timeline",
+      "description": "What happened when, one row each, one cell per year.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-timeline.json#/components/components-timeline"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-timeline.json#/components/components-timeline"
+      }
+    },
+    "components-tube": {
+      "id": "components-tube",
+      "name": "Tube",
+      "description": "A picture tube around a screen: the glow behind the content, the glass in front of it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-tube.json#/components/components-tube"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-tube.json#/components/components-tube"
+      }
+    },
+    "components-wipe": {
+      "id": "components-wipe",
+      "name": "Wipe",
+      "description": "Two versions of one picture. The handle between them moves. Above the scan lines of the screen, like every picture of work.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-wipe.json#/components/components-wipe"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-wipe.json#/components/components-wipe"
+      }
+    },
+    "templates-casefile": {
+      "id": "templates-casefile",
+      "name": "CaseFile",
+      "description": "One screen with everything on file about one subject.",
+      "docgen": {
+        "$ref": "../services/core/docgen/templates-casefile.json#/components/templates-casefile"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/templates-casefile.json#/components/templates-casefile"
+      }
+    },
+    "templates-terminal": {
+      "id": "templates-terminal",
+      "name": "Terminal",
+      "description": "A program with a few pages: a menu that stays and content that scrolls.",
+      "docgen": {
+        "$ref": "../services/core/docgen/templates-terminal.json#/components/templates-terminal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/templates-terminal.json#/components/templates-terminal"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

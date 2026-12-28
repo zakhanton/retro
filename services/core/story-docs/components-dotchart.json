@@ -1,0 +1,52 @@
+{
+  "components": {
+    "components-dotchart": {
+      "id": "components-dotchart",
+      "name": "DotChart",
+      "path": "./src/components/DotChart/DotChart.stories.tsx",
+      "import": "import { DotChart } from './DotChart';",
+      "stories": {
+        "components-dotchart--default": {
+          "id": "components-dotchart--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DotChart\n    label=\"Calls per day\"\n    data={[3, 8, 0, 14, 11, 6, 2, 0, 9, 17].map((value, i) => ({ label: String(i + 1), name: `November ${i + 1}`, value }))}\n    className=\"max-w-width35\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <DotChart",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Calls per day\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[3, 8, 0, 14, 11, 6, 2, 0, 9, 17].map((value, i) => ({ label: String(i + 1), name: `November ${i + 1}`, value }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-width35\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "data",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

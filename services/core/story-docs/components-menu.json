@@ -1,0 +1,120 @@
+{
+  "components": {
+    "components-menu": {
+      "id": "components-menu",
+      "name": "Menu",
+      "path": "./src/components/Menu/Menu.stories.tsx",
+      "import": "import { Menu } from './Menu';",
+      "stories": {
+        "components-menu--default": {
+          "id": "components-menu--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Menu\n    label=\"Pages\"\n    items={[\n      { id: 'main', label: 'Main', href: '#main' },\n      { id: 'work', label: 'Work', href: '#work' },\n      { id: 'story', label: 'Figma to Claude', short: 'Claude', href: '#figma-to-claude' },\n      { id: 'contact', label: 'Contact', href: '#contact' },\n    ]}\n    value=\"work\"\n    variant=\"list\"\n    className=\"max-w-width14 border border-line\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Menu",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Pages\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { id: 'main', label: 'Main', href: '#main' },\n      { id: 'work', label: 'Work', href: '#work' },\n      { id: 'story', label: 'Figma to Claude', short: 'Claude', href: '#figma-to-claude' },\n      { id: 'contact', label: 'Contact', href: '#contact' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"work\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"list\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-width14 border border-line\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "value",
+                "variant",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-menu--bar": {
+          "id": "components-menu--bar",
+          "name": "Bar",
+          "snippet": "const Bar = () => (\n  <Menu\n    label=\"Pages\"\n    items={[\n      { id: 'main', label: 'Main', href: '#main' },\n      { id: 'work', label: 'Work', href: '#work' },\n      { id: 'story', label: 'Figma to Claude', short: 'Claude', href: '#figma-to-claude' },\n      { id: 'contact', label: 'Contact', href: '#contact' },\n    ]}\n    value=\"work\"\n    variant=\"bar\"\n    className=\"h-height4 max-w-width35 border border-line\"\n  />\n);",
+          "template": [
+            "const Bar = () => (\n  <Menu",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Pages\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { id: 'main', label: 'Main', href: '#main' },\n      { id: 'work', label: 'Work', href: '#work' },\n      { id: 'story', label: 'Figma to Claude', short: 'Claude', href: '#figma-to-claude' },\n      { id: 'contact', label: 'Contact', href: '#contact' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"work\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"bar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"h-height4 max-w-width35 border border-line\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "value",
+                "variant",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`bar`: the same pages at the bottom of a phone, with short labels."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

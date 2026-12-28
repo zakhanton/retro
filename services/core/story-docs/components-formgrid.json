@@ -1,0 +1,30 @@
+{
+  "components": {
+    "components-formgrid": {
+      "id": "components-formgrid",
+      "name": "FormGrid",
+      "path": "./src/components/FormGrid/FormGrid.stories.tsx",
+      "import": "import { Checkbox } from '../Checkbox';\nimport { FormCell, FormGrid } from './FormGrid';\nimport { IntakeForm } from '../../docs/examples/caseFile';",
+      "stories": {
+        "components-formgrid--default": {
+          "id": "components-formgrid--default",
+          "name": "Default",
+          "snippet": "const Default = () => <IntakeForm />;",
+          "template": [
+            "const Default = () => <IntakeForm />;"
+          ]
+        },
+        "components-formgrid--cells": {
+          "id": "components-formgrid--cells",
+          "name": "Cells",
+          "snippet": "const Cells = () => (\n  <FormGrid label=\"Cell examples\">\n    <FormCell label=\"Unit Class\" span={16} glyph=\"glyph-1\" />\n    <FormCell label=\"Memory Test\" span={16} glyph=\"glyph-2\" end={<Checkbox label=\"Memory Test\" />} />\n    <FormCell label=\"Release Order\" span={16} rows={2} glyph=\"glyph-4\" end={<Checkbox label=\"Release Order\" defaultMark=\"cross\" />} />\n    <FormCell label=\"Case Officer\" span={32} glyph=\"glyph-3\">\n      Rivera\n    </FormCell>\n  </FormGrid>\n);",
+          "template": [
+            "const Cells = () => (\n  <FormGrid label=\"Cell examples\">\n    <FormCell label=\"Unit Class\" span={16} glyph=\"glyph-1\" />\n    <FormCell label=\"Memory Test\" span={16} glyph=\"glyph-2\" end={<Checkbox label=\"Memory Test\" />} />\n    <FormCell label=\"Release Order\" span={16} rows={2} glyph=\"glyph-4\" end={<Checkbox label=\"Release Order\" defaultMark=\"cross\" />} />\n    <FormCell label=\"Case Officer\" span={32} glyph=\"glyph-3\">\n      Rivera\n    </FormCell>\n  </FormGrid>\n);"
+          ],
+          "description": "One cell of each kind: empty, with a checkbox, two rows tall, and with a word."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

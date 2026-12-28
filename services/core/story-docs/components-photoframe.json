@@ -1,0 +1,66 @@
+{
+  "components": {
+    "components-photoframe": {
+      "id": "components-photoframe",
+      "name": "PhotoFrame",
+      "path": "./src/components/PhotoFrame/PhotoFrame.stories.tsx",
+      "import": "import { PhotoFrame } from './PhotoFrame';",
+      "stories": {
+        "components-photoframe--default": {
+          "id": "components-photoframe--default",
+          "name": "Default",
+          "snippet": "const Default = () => <PhotoFrame className=\"h-110 max-w-width35\" />;",
+          "template": [
+            "const Default = () => <PhotoFrame",
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"h-110 max-w-width35\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `...photosA` could not be resolved statically."
+        },
+        "components-photoframe--cyan": {
+          "id": "components-photoframe--cyan",
+          "name": "Cyan",
+          "snippet": "const Cyan = () => <div data-tone=\"cyan\" className=\"bg-surface p-l cq-sm:p-xxl\">\n  <PhotoFrame className=\"h-110 max-w-width35\" {...photosB} />\n</div>;",
+          "template": [
+            "const Cyan = () => <div data-tone=\"cyan\" className=\"bg-surface p-l cq-sm:p-xxl\">\n  <PhotoFrame",
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"h-110 max-w-width35\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " {...photosB} />\n</div>;"
+          ],
+          "description": "The second subject, in the Cyan tone.",
+          "warning": "Incomplete snippet: `...photosA` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

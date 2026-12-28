@@ -1,0 +1,219 @@
+{
+  "components": {
+    "templates-terminal": {
+      "id": "templates-terminal",
+      "name": "Terminal",
+      "path": "./src/templates/Terminal/Terminal.stories.tsx",
+      "import": "import { Button, DataList, Icon, LedText } from '../../components';\nimport { Terminal } from './Terminal';",
+      "stories": {
+        "templates-terminal--default": {
+          "id": "templates-terminal--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Example\n  tone=\"green\"\n  mark=\"Retro\"\n  pages={[\n    { id: 'main', label: 'Main', href: '#main' },\n    { id: 'cases', label: 'Open Cases', short: 'Cases', href: '#cases' },\n    { id: 'test', label: 'Baseline Test', short: 'Test', href: '#test' },\n  ]}\n  page=\"main\"\n  status=\"Line open\"\n  actions={<Button size=\"s\">Log Out</Button>}\n>\n  {null}\n</Example>;",
+          "template": [
+            "const Default = () => <Example",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": "\n  tone=\"green\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "mark",
+              "text": "\n  mark=\"Retro\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "pages",
+              "text": "\n  pages={[\n    { id: 'main', label: 'Main', href: '#main' },\n    { id: 'cases', label: 'Open Cases', short: 'Cases', href: '#cases' },\n    { id: 'test', label: 'Baseline Test', short: 'Test', href: '#test' },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": "\n  page=\"main\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n  status=\"Line open\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n  actions={<Button size=\"s\">Log Out</Button>}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "mark",
+                "pages",
+                "page",
+                "status",
+                "actions",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  {null}",
+              "space": "\n  "
+            },
+            "\n</Example>;"
+          ]
+        },
+        "templates-terminal--mobile": {
+          "id": "templates-terminal--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <Example\n  tone=\"green\"\n  mark=\"Retro\"\n  pages={[\n    { id: 'main', label: 'Main', href: '#main' },\n    { id: 'cases', label: 'Open Cases', short: 'Cases', href: '#cases' },\n    { id: 'test', label: 'Baseline Test', short: 'Test', href: '#test' },\n  ]}\n  page=\"main\"\n  status=\"Line open\"\n  actions={<Button size=\"s\">Log Out</Button>}\n>\n  {null}\n</Example>;",
+          "template": [
+            "const Mobile = () => <Example",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": "\n  tone=\"green\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "mark",
+              "text": "\n  mark=\"Retro\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "pages",
+              "text": "\n  pages={[\n    { id: 'main', label: 'Main', href: '#main' },\n    { id: 'cases', label: 'Open Cases', short: 'Cases', href: '#cases' },\n    { id: 'test', label: 'Baseline Test', short: 'Test', href: '#test' },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": "\n  page=\"main\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n  status=\"Line open\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n  actions={<Button size=\"s\">Log Out</Button>}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "mark",
+                "pages",
+                "page",
+                "status",
+                "actions",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  {null}",
+              "space": "\n  "
+            },
+            "\n</Example>;"
+          ],
+          "description": "Phone (384px): the menu is a bar at the bottom."
+        },
+        "templates-terminal--mono": {
+          "id": "templates-terminal--mono",
+          "name": "Mono",
+          "snippet": "const Mono = () => <Example\n  tone=\"mono\"\n  mark={<Icon name=\"home\" label=\"Home\" />}\n  pages={[\n    { id: 'main', label: 'Main', href: '#main' },\n    { id: 'cases', label: 'Open Cases', short: 'Cases', href: '#cases' },\n    { id: 'test', label: 'Baseline Test', short: 'Test', href: '#test' },\n  ]}\n  page=\"main\"\n  status=\"Line open\"\n  actions={<Button size=\"s\">Log Out</Button>}\n>\n  {null}\n</Example>;",
+          "template": [
+            "const Mono = () => <Example",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": "\n  tone=\"mono\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "mark",
+              "text": "\n  mark={<Icon name=\"home\" label=\"Home\" />}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "pages",
+              "text": "\n  pages={[\n    { id: 'main', label: 'Main', href: '#main' },\n    { id: 'cases', label: 'Open Cases', short: 'Cases', href: '#cases' },\n    { id: 'test', label: 'Baseline Test', short: 'Test', href: '#test' },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": "\n  page=\"main\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n  status=\"Line open\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n  actions={<Button size=\"s\">Log Out</Button>}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "mark",
+                "pages",
+                "page",
+                "status",
+                "actions",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  {null}",
+              "space": "\n  "
+            },
+            "\n</Example>;"
+          ],
+          "description": "Mono: one hue from black to white, and the home icon instead of a name."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

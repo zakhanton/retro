@@ -1,0 +1,128 @@
+{
+  "components": {
+    "components-develop": {
+      "id": "components-develop",
+      "name": "Develop",
+      "path": "./src/components/Develop/Develop.stories.tsx",
+      "import": "import { Develop } from './Develop';\nimport { photosA } from '../../docs/examples/caseFile';",
+      "stories": {
+        "components-develop--default": {
+          "id": "components-develop--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Develop\n    src={photosA.front.src}\n    alt=\"Portrait from the front\"\n    width={440}\n    height={720}\n    className=\"max-w-width14\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Develop",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src={photosA.front.src}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "text": "\n    alt=\"Portrait from the front\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={440}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={720}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-width14\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "alt",
+                "width",
+                "height",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Comes in once. Reload the story to see it again."
+        },
+        "components-develop--fill": {
+          "id": "components-develop--fill",
+          "name": "Fill",
+          "snippet": "const Fill = () => (\n  <Develop\n    src={photosA.front.src}\n    alt=\"Portrait from the front\"\n    width={undefined}\n    height={undefined}\n    className=\"aspect-16/9 max-w-width35\"\n    fill\n  />\n);",
+          "template": [
+            "const Fill = () => (\n  <Develop",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src={photosA.front.src}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "text": "\n    alt=\"Portrait from the front\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"aspect-16/9 max-w-width35\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fill",
+              "text": "\n    fill",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "alt",
+                "width",
+                "height",
+                "className",
+                "fill"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`fill`: the box has the shape, the picture is cut at the bottom."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

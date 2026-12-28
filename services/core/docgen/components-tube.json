@@ -1,0 +1,140 @@
+{
+  "components": {
+    "components-tube": {
+      "id": "components-tube",
+      "path": "./src/components/Tube/Tube.stories.tsx",
+      "name": "Tube",
+      "description": "A picture tube around a screen: the glow behind the content, the glass in front of it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Tube",
+        "exportName": "Tube",
+        "filePath": "src/components/Tube/Tube.tsx",
+        "props": {
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"green\" | \"cyan\" | \"mono\"",
+              "value": [
+                {
+                  "value": "\"green\""
+                },
+                {
+                  "value": "\"cyan\""
+                },
+                {
+                  "value": "\"mono\""
+                }
+              ]
+            },
+            "description": "Color mode of everything inside. Defaults to `green`.",
+            "defaultValue": {
+              "value": "'green'"
+            },
+            "parent": {
+              "name": "TubeProps",
+              "fileName": "src/components/Tube/Tube.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TubeProps",
+                "fileName": "src/components/Tube/Tube.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Fills the parent, which needs a height.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TubeProps",
+              "fileName": "src/components/Tube/Tube.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TubeProps",
+                "fileName": "src/components/Tube/Tube.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TubeProps",
+              "fileName": "src/components/Tube/Tube.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TubeProps",
+                "fileName": "src/components/Tube/Tube.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tone": {
+          "name": "tone",
+          "description": "Color mode of everything inside. Defaults to `green`.",
+          "type": {
+            "required": false,
+            "raw": "\"green\" | \"cyan\" | \"mono\"",
+            "name": "enum",
+            "value": [
+              "green",
+              "cyan",
+              "mono"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"green\" | \"cyan\" | \"mono\""
+            },
+            "defaultValue": {
+              "summary": "'green'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Fills the parent, which needs a height.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

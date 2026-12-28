@@ -1,0 +1,17 @@
+{
+  "components": {
+    "home--docs": {
+      "id": "home--docs",
+      "name": "home--docs",
+      "docs": {
+        "home--docs": {
+          "id": "home--docs",
+          "name": "Docs",
+          "path": "./src/docs/Home.mdx",
+          "title": "Home",
+          "content": "import { Meta, Unstyled } from '@storybook/addon-docs/blocks';\nimport { Homepage } from './home/Homepage';\n\n<Meta title=\"Home\" />\n\n<Unstyled>\n  <Homepage />\n</Unstyled>\n"
+        }
+      }
+    }
+  }
+}

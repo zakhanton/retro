@@ -1,0 +1,212 @@
+{
+  "components": {
+    "components-plate": {
+      "id": "components-plate",
+      "path": "./src/components/Plate/Plate.stories.tsx",
+      "name": "Plate",
+      "description": "A picture that develops from large dots when it comes into view. A click opens it in the enhancer.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Plate",
+        "exportName": "Plate",
+        "filePath": "src/components/Plate/Plate.tsx",
+        "props": {
+          "src": {
+            "name": "src",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlateProps",
+              "fileName": "src/components/Plate/Plate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlateProps",
+                "fileName": "src/components/Plate/Plate.tsx"
+              }
+            ]
+          },
+          "alt": {
+            "name": "alt",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "What the picture shows.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlateProps",
+              "fileName": "src/components/Plate/Plate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlateProps",
+                "fileName": "src/components/Plate/Plate.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Size of the file in px. It keeps the place free while the picture loads.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlateProps",
+              "fileName": "src/components/Plate/Plate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlateProps",
+                "fileName": "src/components/Plate/Plate.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlateProps",
+              "fileName": "src/components/Plate/Plate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlateProps",
+                "fileName": "src/components/Plate/Plate.tsx"
+              }
+            ]
+          },
+          "caption": {
+            "name": "caption",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "One or two sentences under the picture.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlateProps",
+              "fileName": "src/components/Plate/Plate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlateProps",
+                "fileName": "src/components/Plate/Plate.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlateProps",
+              "fileName": "src/components/Plate/Plate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlateProps",
+                "fileName": "src/components/Plate/Plate.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "src": {
+          "name": "src",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "alt": {
+          "name": "alt",
+          "description": "What the picture shows.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Size of the file in px. It keeps the place free while the picture loads.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "caption": {
+          "name": "caption",
+          "description": "One or two sentences under the picture.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

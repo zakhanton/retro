@@ -1,0 +1,210 @@
+{
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "path": "./src/components/Button/Button.stories.tsx",
+      "name": "Button",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Button",
+        "exportName": "Button",
+        "filePath": "src/components/Button/Button.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Button text, Title Case. One capital letter for `letter`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"ghost\" | \"letter\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"ghost\""
+                },
+                {
+                  "value": "\"letter\""
+                }
+              ]
+            },
+            "description": "`primary` main action, `secondary` filled block (default), `ghost` low emphasis, `letter` one option of a letter choice.",
+            "defaultValue": {
+              "value": "'secondary'"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"s\" | \"m\" | \"bar\"",
+              "value": [
+                {
+                  "value": "\"s\""
+                },
+                {
+                  "value": "\"m\""
+                },
+                {
+                  "value": "\"bar\""
+                }
+              ]
+            },
+            "description": "`s` 24px, `m` 32px (default), or `bar`: as tall as the bar it stands in. `letter` has one size.",
+            "defaultValue": {
+              "value": "'m'"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "pressed": {
+            "name": "pressed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Toggle state. The selected letter gets a frame and lights up.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "ButtonHTMLAttributes"
+            ],
+            "count": 287
+          }
+        ]
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Button text, Title Case. One capital letter for `letter`.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`primary` main action, `secondary` filled block (default), `ghost` low emphasis, `letter` one option of a letter choice.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"ghost\" | \"letter\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "ghost",
+              "letter"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"ghost\" | \"letter\""
+            },
+            "defaultValue": {
+              "summary": "'secondary'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`s` 24px, `m` 32px (default), or `bar`: as tall as the bar it stands in. `letter` has one size.",
+          "type": {
+            "required": false,
+            "raw": "\"s\" | \"m\" | \"bar\"",
+            "name": "enum",
+            "value": [
+              "s",
+              "m",
+              "bar"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"s\" | \"m\" | \"bar\""
+            },
+            "defaultValue": {
+              "summary": "'m'"
+            }
+          }
+        },
+        "pressed": {
+          "name": "pressed",
+          "description": "Toggle state. The selected letter gets a frame and lights up.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

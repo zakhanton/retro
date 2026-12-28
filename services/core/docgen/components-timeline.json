@@ -1,0 +1,188 @@
+{
+  "components": {
+    "components-timeline": {
+      "id": "components-timeline",
+      "path": "./src/components/Timeline/Timeline.stories.tsx",
+      "name": "Timeline",
+      "description": "What happened when, one row each, one cell per year.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Timeline",
+        "exportName": "Timeline",
+        "filePath": "src/components/Timeline/Timeline.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "What the chart shows, for screen readers.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimelineProps",
+              "fileName": "src/components/Timeline/Timeline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimelineProps",
+                "fileName": "src/components/Timeline/Timeline.tsx"
+              }
+            ]
+          },
+          "from": {
+            "name": "from",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "First and last year on the scale. At most 24 years.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimelineProps",
+              "fileName": "src/components/Timeline/Timeline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimelineProps",
+                "fileName": "src/components/Timeline/Timeline.tsx"
+              }
+            ]
+          },
+          "to": {
+            "name": "to",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimelineProps",
+              "fileName": "src/components/Timeline/Timeline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimelineProps",
+                "fileName": "src/components/Timeline/Timeline.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "TimelineItem[]",
+              "element": {
+                "name": "TimelineItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimelineProps",
+              "fileName": "src/components/Timeline/Timeline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimelineProps",
+                "fileName": "src/components/Timeline/Timeline.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimelineProps",
+              "fileName": "src/components/Timeline/Timeline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimelineProps",
+                "fileName": "src/components/Timeline/Timeline.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "What the chart shows, for screen readers.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "from": {
+          "name": "from",
+          "description": "First and last year on the scale. At most 24 years.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "to": {
+          "name": "to",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "TimelineItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "TimelineItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "TimelineItem[]"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

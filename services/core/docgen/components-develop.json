@@ -1,0 +1,212 @@
+{
+  "components": {
+    "components-develop": {
+      "id": "components-develop",
+      "path": "./src/components/Develop/Develop.stories.tsx",
+      "name": "Develop",
+      "description": "A picture that comes in as large dots when it is first in view, and ends as the original, with nothing on top of it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Develop",
+        "exportName": "Develop",
+        "filePath": "src/components/Develop/Develop.tsx",
+        "props": {
+          "src": {
+            "name": "src",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DevelopProps",
+              "fileName": "src/components/Develop/Develop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DevelopProps",
+                "fileName": "src/components/Develop/Develop.tsx"
+              }
+            ]
+          },
+          "alt": {
+            "name": "alt",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "What the picture shows. Leave it empty when the text or the control around it says so.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DevelopProps",
+              "fileName": "src/components/Develop/Develop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DevelopProps",
+                "fileName": "src/components/Develop/Develop.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Size of the file in px. It keeps the place free while the picture loads. Not needed with `fill`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DevelopProps",
+              "fileName": "src/components/Develop/Develop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DevelopProps",
+                "fileName": "src/components/Develop/Develop.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DevelopProps",
+              "fileName": "src/components/Develop/Develop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DevelopProps",
+                "fileName": "src/components/Develop/Develop.tsx"
+              }
+            ]
+          },
+          "fill": {
+            "name": "fill",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Fills a box with a fixed shape, cut at the bottom. `className` sets the shape.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DevelopProps",
+              "fileName": "src/components/Develop/Develop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DevelopProps",
+                "fileName": "src/components/Develop/Develop.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DevelopProps",
+              "fileName": "src/components/Develop/Develop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DevelopProps",
+                "fileName": "src/components/Develop/Develop.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "src": {
+          "name": "src",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "alt": {
+          "name": "alt",
+          "description": "What the picture shows. Leave it empty when the text or the control around it says so.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Size of the file in px. It keeps the place free while the picture loads. Not needed with `fill`.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "fill": {
+          "name": "fill",
+          "description": "Fills a box with a fixed shape, cut at the bottom. `className` sets the shape.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

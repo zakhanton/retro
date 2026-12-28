@@ -1,0 +1,134 @@
+{
+  "components": {
+    "components-plate": {
+      "id": "components-plate",
+      "name": "Plate",
+      "path": "./src/components/Plate/Plate.stories.tsx",
+      "import": "import { Plate } from './Plate';\nimport { photosA } from '../../docs/examples/caseFile';",
+      "stories": {
+        "components-plate--default": {
+          "id": "components-plate--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Plate\n    src={photosA.front.src}\n    alt=\"Portrait from the front\"\n    width={440}\n    height={720}\n    caption=\"Taken at the intake desk.\"\n    className=\"max-w-width14\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Plate",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src={photosA.front.src}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "text": "\n    alt=\"Portrait from the front\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={440}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={720}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "caption",
+              "text": "\n    caption=\"Taken at the intake desk.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-width14\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "alt",
+                "width",
+                "height",
+                "caption",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Develops when it comes into view. Click it for the enhancer."
+        },
+        "components-plate--without-caption": {
+          "id": "components-plate--without-caption",
+          "name": "Without Caption",
+          "snippet": "const WithoutCaption = () => (\n  <Plate\n    src={photosA.front.src}\n    alt=\"Portrait from the front\"\n    width={440}\n    height={720}\n    caption={undefined}\n    className=\"max-w-width14\"\n  />\n);",
+          "template": [
+            "const WithoutCaption = () => (\n  <Plate",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src={photosA.front.src}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "text": "\n    alt=\"Portrait from the front\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={440}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={720}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "caption",
+              "text": "\n    caption={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-width14\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "alt",
+                "width",
+                "height",
+                "caption",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

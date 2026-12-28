@@ -1,0 +1,398 @@
+{
+  "components": {
+    "templates-casefile": {
+      "id": "templates-casefile",
+      "path": "./src/templates/CaseFile/CaseFile.stories.tsx",
+      "name": "CaseFile",
+      "description": "One screen with everything on file about one subject.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CaseFile",
+        "exportName": "CaseFile",
+        "filePath": "src/templates/CaseFile/CaseFile.tsx",
+        "props": {
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"green\" | \"cyan\"",
+              "value": [
+                {
+                  "value": "\"green\""
+                },
+                {
+                  "value": "\"cyan\""
+                }
+              ]
+            },
+            "description": "Color mode of the whole screen. Defaults to `green`.",
+            "defaultValue": {
+              "value": "'green'"
+            },
+            "parent": {
+              "name": "CaseFileProps",
+              "fileName": "src/templates/CaseFile/CaseFile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseFileProps",
+                "fileName": "src/templates/CaseFile/CaseFile.tsx"
+              }
+            ]
+          },
+          "mark": {
+            "name": "mark",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Letters of the mark at the top left.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaseFileProps",
+              "fileName": "src/templates/CaseFile/CaseFile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseFileProps",
+                "fileName": "src/templates/CaseFile/CaseFile.tsx"
+              }
+            ]
+          },
+          "version": {
+            "name": "version",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Version or status next to the mark.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaseFileProps",
+              "fileName": "src/templates/CaseFile/CaseFile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseFileProps",
+                "fileName": "src/templates/CaseFile/CaseFile.tsx"
+              }
+            ]
+          },
+          "scans": {
+            "name": "scans",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A `ScanStrip`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaseFileProps",
+              "fileName": "src/templates/CaseFile/CaseFile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseFileProps",
+                "fileName": "src/templates/CaseFile/CaseFile.tsx"
+              }
+            ]
+          },
+          "heading": {
+            "name": "heading",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Left of the serial number: a `LetterChoice`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaseFileProps",
+              "fileName": "src/templates/CaseFile/CaseFile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseFileProps",
+                "fileName": "src/templates/CaseFile/CaseFile.tsx"
+              }
+            ]
+          },
+          "serial": {
+            "name": "serial",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Serial number, the title of the screen.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaseFileProps",
+              "fileName": "src/templates/CaseFile/CaseFile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseFileProps",
+                "fileName": "src/templates/CaseFile/CaseFile.tsx"
+              }
+            ]
+          },
+          "form": {
+            "name": "form",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A `FormGrid`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaseFileProps",
+              "fileName": "src/templates/CaseFile/CaseFile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseFileProps",
+                "fileName": "src/templates/CaseFile/CaseFile.tsx"
+              }
+            ]
+          },
+          "record": {
+            "name": "record",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The main record: a `lit` `Panel` with a `DataList`. Fills the height that is left.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaseFileProps",
+              "fileName": "src/templates/CaseFile/CaseFile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseFileProps",
+                "fileName": "src/templates/CaseFile/CaseFile.tsx"
+              }
+            ]
+          },
+          "photos": {
+            "name": "photos",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A `Panel` with a `PhotoFrame`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaseFileProps",
+              "fileName": "src/templates/CaseFile/CaseFile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseFileProps",
+                "fileName": "src/templates/CaseFile/CaseFile.tsx"
+              }
+            ]
+          },
+          "aside": {
+            "name": "aside",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Under the photos: a `sunken` `Panel` with running text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaseFileProps",
+              "fileName": "src/templates/CaseFile/CaseFile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseFileProps",
+                "fileName": "src/templates/CaseFile/CaseFile.tsx"
+              }
+            ]
+          },
+          "footer": {
+            "name": "footer",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Bottom bar, from the left: a System button or status blocks.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaseFileProps",
+              "fileName": "src/templates/CaseFile/CaseFile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseFileProps",
+                "fileName": "src/templates/CaseFile/CaseFile.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tone": {
+          "name": "tone",
+          "description": "Color mode of the whole screen. Defaults to `green`.",
+          "type": {
+            "required": false,
+            "raw": "\"green\" | \"cyan\"",
+            "name": "enum",
+            "value": [
+              "green",
+              "cyan"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"green\" | \"cyan\""
+            },
+            "defaultValue": {
+              "summary": "'green'"
+            }
+          }
+        },
+        "mark": {
+          "name": "mark",
+          "description": "Letters of the mark at the top left.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "version": {
+          "name": "version",
+          "description": "Version or status next to the mark.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "scans": {
+          "name": "scans",
+          "description": "A `ScanStrip`.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "heading": {
+          "name": "heading",
+          "description": "Left of the serial number: a `LetterChoice`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "serial": {
+          "name": "serial",
+          "description": "Serial number, the title of the screen.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "form": {
+          "name": "form",
+          "description": "A `FormGrid`.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "record": {
+          "name": "record",
+          "description": "The main record: a `lit` `Panel` with a `DataList`. Fills the height that is left.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "photos": {
+          "name": "photos",
+          "description": "A `Panel` with a `PhotoFrame`.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "aside": {
+          "name": "aside",
+          "description": "Under the photos: a `sunken` `Panel` with running text.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "footer": {
+          "name": "footer",
+          "description": "Bottom bar, from the left: a System button or status blocks.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

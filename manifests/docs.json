@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "docs": {
+    "home--docs": {
+      "id": "home--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/home--docs.json#/components/home--docs/docs/home--docs"
+      },
+      "title": "Home"
+    }
+  }
+}

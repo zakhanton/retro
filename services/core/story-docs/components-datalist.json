@@ -1,0 +1,106 @@
+{
+  "components": {
+    "components-datalist": {
+      "id": "components-datalist",
+      "name": "DataList",
+      "path": "./src/components/DataList/DataList.stories.tsx",
+      "import": "import { DataList } from './DataList';",
+      "stories": {
+        "components-datalist--default": {
+          "id": "components-datalist--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DataList\n    title=\"NEXUS8 TON1TO\"\n    rows={[\n      { label: 'Incept Date', value: '26 SEP..2011' },\n      { label: 'Function', value: 'Combat' },\n      { value: 'Defence Prog.' },\n      { label: 'Physical State', value: 'LEV A' },\n      { label: 'Mental State', value: 'LEV A' },\n      { label: 'Date Arrested', value: '11/12/2017' },\n      { label: 'Arrest Number', value: '40122' },\n      { label: 'Charge', value: 'Homicide' },\n      null,\n      { label: 'Murder Count', value: '3' },\n      { label: 'Known Associates', value: 'Sapper' },\n      { label: 'Offworld Status', value: 'Active' },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <DataList",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"NEXUS8 TON1TO\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": "\n    rows={[\n      { label: 'Incept Date', value: '26 SEP..2011' },\n      { label: 'Function', value: 'Combat' },\n      { value: 'Defence Prog.' },\n      { label: 'Physical State', value: 'LEV A' },\n      { label: 'Mental State', value: 'LEV A' },\n      { label: 'Date Arrested', value: '11/12/2017' },\n      { label: 'Arrest Number', value: '40122' },\n      { label: 'Charge', value: 'Homicide' },\n      null,\n      { label: 'Murder Count', value: '3' },\n      { label: 'Known Associates', value: 'Sapper' },\n      { label: 'Offworld Status', value: 'Active' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "rows"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With a title, a continued value (\"Defence Prog.\") and a blank line between groups."
+        },
+        "components-datalist--short": {
+          "id": "components-datalist--short",
+          "name": "Short",
+          "snippet": "const Short = () => (\n  <DataList\n    title={undefined}\n    rows={[{ label: 'Arrest Number', value: '40122' }, { label: 'Offworld Status', value: 'Active' }]}\n  />\n);",
+          "template": [
+            "const Short = () => (\n  <DataList",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": "\n    rows={[{ label: 'Arrest Number', value: '40122' }, { label: 'Offworld Status', value: 'Active' }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "rows"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A few rows without a title."
+        },
+        "components-datalist--narrow": {
+          "id": "components-datalist--narrow",
+          "name": "Narrow",
+          "snippet": "const Narrow = (args) => <div className=\"w-60\">\n  <DataList title=\"NEXUS8 TON1TO\" rows={args.rows.slice(0, 5)} />\n</div>;",
+          "template": [
+            "const Narrow = (args) => <div className=\"w-60\">\n  <DataList",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"NEXUS8 TON1TO\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rows",
+                "title"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " rows={args.rows.slice(0, 5)} />\n</div>;"
+          ],
+          "description": "Narrow: a value that doesn't fit moves under its label."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

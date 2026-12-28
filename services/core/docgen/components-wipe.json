@@ -1,0 +1,214 @@
+{
+  "components": {
+    "components-wipe": {
+      "id": "components-wipe",
+      "path": "./src/components/Wipe/Wipe.stories.tsx",
+      "name": "Wipe",
+      "description": "Two versions of one picture. The handle between them moves. Above the scan lines of the screen, like every picture of work.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Wipe",
+        "exportName": "Wipe",
+        "filePath": "src/components/Wipe/Wipe.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "What the handle does, for screen readers: \"Show more of the drawing or of the screen\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "WipeProps",
+              "fileName": "src/components/Wipe/Wipe.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WipeProps",
+                "fileName": "src/components/Wipe/Wipe.tsx"
+              }
+            ]
+          },
+          "before": {
+            "name": "before",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Left picture, lies under the other one and sets the size.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WipeProps",
+              "fileName": "src/components/Wipe/Wipe.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WipeProps",
+                "fileName": "src/components/Wipe/Wipe.tsx"
+              }
+            ]
+          },
+          "after": {
+            "name": "after",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Right picture, the same size.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WipeProps",
+              "fileName": "src/components/Wipe/Wipe.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WipeProps",
+                "fileName": "src/components/Wipe/Wipe.tsx"
+              }
+            ]
+          },
+          "beforeLabel": {
+            "name": "beforeLabel",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "One or two words over each side, Title Case.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WipeProps",
+              "fileName": "src/components/Wipe/Wipe.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WipeProps",
+                "fileName": "src/components/Wipe/Wipe.tsx"
+              }
+            ]
+          },
+          "afterLabel": {
+            "name": "afterLabel",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WipeProps",
+              "fileName": "src/components/Wipe/Wipe.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WipeProps",
+                "fileName": "src/components/Wipe/Wipe.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WipeProps",
+              "fileName": "src/components/Wipe/Wipe.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WipeProps",
+                "fileName": "src/components/Wipe/Wipe.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "What the handle does, for screen readers: \"Show more of the drawing or of the screen\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "before": {
+          "name": "before",
+          "description": "Left picture, lies under the other one and sets the size.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "after": {
+          "name": "after",
+          "description": "Right picture, the same size.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "beforeLabel": {
+          "name": "beforeLabel",
+          "description": "One or two words over each side, Title Case.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "afterLabel": {
+          "name": "afterLabel",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

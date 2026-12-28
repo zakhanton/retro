@@ -1,0 +1,31 @@
+{
+  "components": {
+    "templates-casefile": {
+      "id": "templates-casefile",
+      "name": "CaseFile",
+      "path": "./src/templates/CaseFile/CaseFile.stories.tsx",
+      "import": "import { CaseFile } from './CaseFile';\nimport { ExampleCaseFile } from '../../docs/examples/caseFile';",
+      "stories": {
+        "templates-casefile--default": {
+          "id": "templates-casefile--default",
+          "name": "Default",
+          "snippet": "const Default = ({ tone, mark, version, serial }) => <ExampleCaseFile {...{ tone, mark, version, serial }} />;",
+          "template": [
+            "const Default = ({ tone, mark, version, serial }) => <ExampleCaseFile {...{ tone, mark, version, serial }} />;"
+          ],
+          "description": "Everything in it is live: the letters, checkboxes and fingerprints can be clicked."
+        },
+        "templates-casefile--mobile": {
+          "id": "templates-casefile--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = ({ tone, mark, version, serial }) => <ExampleCaseFile {...{ tone, mark, version, serial }} />;",
+          "template": [
+            "const Mobile = ({ tone, mark, version, serial }) => <ExampleCaseFile {...{ tone, mark, version, serial }} />;"
+          ],
+          "description": "Phone (384px): one column. Photos move up, right under the serial number."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

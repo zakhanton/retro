@@ -1,0 +1,108 @@
+{
+  "components": {
+    "components-timeline": {
+      "id": "components-timeline",
+      "name": "Timeline",
+      "path": "./src/components/Timeline/Timeline.stories.tsx",
+      "import": "import { Timeline } from './Timeline';",
+      "stories": {
+        "components-timeline--default": {
+          "id": "components-timeline--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Timeline\n    label=\"Service record\"\n    from={2008}\n    to={2019}\n    items={[\n      { id: 'a', label: 'Off-World', start: 2008, end: 2012, href: '#a' },\n      { id: 'b', label: 'Night Shift', start: 2011, end: 2016, href: '#b' },\n      { id: 'c', label: 'Unit', start: 2018, end: 2019, ongoing: true, href: '#c' },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Timeline",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Service record\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "from",
+              "text": "\n    from={2008}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "to",
+              "text": "\n    to={2019}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { id: 'a', label: 'Off-World', start: 2008, end: 2012, href: '#a' },\n      { id: 'b', label: 'Night Shift', start: 2011, end: 2016, href: '#b' },\n      { id: 'c', label: 'Unit', start: 2018, end: 2019, ongoing: true, href: '#c' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "from",
+                "to",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Rows with an `href` are links."
+        },
+        "components-timeline--plain": {
+          "id": "components-timeline--plain",
+          "name": "Plain",
+          "snippet": "const Plain = () => (\n  <Timeline\n    label=\"Service record\"\n    from={2008}\n    to={2019}\n    items={meta.args.items.map(({ href: _, ...item }) => item)}\n  />\n);",
+          "template": [
+            "const Plain = () => (\n  <Timeline",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Service record\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "from",
+              "text": "\n    from={2008}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "to",
+              "text": "\n    to={2019}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={meta.args.items.map(({ href: _, ...item }) => item)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "from",
+                "to",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Without links the rows only show.",
+          "warning": "Incomplete snippet: `meta` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,308 @@
+{
+  "components": {
+    "components-folder": {
+      "id": "components-folder",
+      "path": "./src/components/Folder/Folder.stories.tsx",
+      "name": "Folder",
+      "description": "One piece of work as an office file: the back with its label and the ring for a finger, and the cover with a picture.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Folder",
+        "exportName": "Folder",
+        "filePath": "src/components/Folder/Folder.tsx",
+        "props": {
+          "number": {
+            "name": "number",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Number of the case: \"03\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "FolderProps",
+              "fileName": "src/components/Folder/Folder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FolderProps",
+                "fileName": "src/components/Folder/Folder.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the case.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FolderProps",
+              "fileName": "src/components/Folder/Folder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FolderProps",
+                "fileName": "src/components/Folder/Folder.tsx"
+              }
+            ]
+          },
+          "text": {
+            "name": "text",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "One sentence: what the case is about.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FolderProps",
+              "fileName": "src/components/Folder/Folder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FolderProps",
+                "fileName": "src/components/Folder/Folder.tsx"
+              }
+            ]
+          },
+          "years": {
+            "name": "years",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "When: \"2019–2021\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "FolderProps",
+              "fileName": "src/components/Folder/Folder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FolderProps",
+                "fileName": "src/components/Folder/Folder.tsx"
+              }
+            ]
+          },
+          "role": {
+            "name": "role",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "What the person did, Title Case: \"Product Designer\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "FolderProps",
+              "fileName": "src/components/Folder/Folder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FolderProps",
+                "fileName": "src/components/Folder/Folder.tsx"
+              }
+            ]
+          },
+          "cover": {
+            "name": "cover",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Picture on the front. Comes in as dots and ends as the original.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FolderProps",
+              "fileName": "src/components/Folder/Folder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FolderProps",
+                "fileName": "src/components/Folder/Folder.tsx"
+              }
+            ]
+          },
+          "href": {
+            "name": "href",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FolderProps",
+              "fileName": "src/components/Folder/Folder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FolderProps",
+                "fileName": "src/components/Folder/Folder.tsx"
+              }
+            ]
+          },
+          "wide": {
+            "name": "wide",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Text beside the picture from 768px container width, for the one folder that comes first.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FolderProps",
+              "fileName": "src/components/Folder/Folder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FolderProps",
+                "fileName": "src/components/Folder/Folder.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FolderProps",
+              "fileName": "src/components/Folder/Folder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FolderProps",
+                "fileName": "src/components/Folder/Folder.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "number": {
+          "name": "number",
+          "description": "Number of the case: \"03\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Name of the case.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "text": {
+          "name": "text",
+          "description": "One sentence: what the case is about.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "years": {
+          "name": "years",
+          "description": "When: \"2019–2021\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "role": {
+          "name": "role",
+          "description": "What the person did, Title Case: \"Product Designer\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "cover": {
+          "name": "cover",
+          "description": "Picture on the front. Comes in as dots and ends as the original.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "wide": {
+          "name": "wide",
+          "description": "Text beside the picture from 768px container width, for the one folder that comes first.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

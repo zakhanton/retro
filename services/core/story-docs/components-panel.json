@@ -1,0 +1,72 @@
+{
+  "components": {
+    "components-panel": {
+      "id": "components-panel",
+      "name": "Panel",
+      "path": "./src/components/Panel/Panel.stories.tsx",
+      "import": "import { DataList } from '../DataList';\nimport { Panel, PanelText } from './Panel';\nimport { PhotoFrame } from '../PhotoFrame';",
+      "stories": {
+        "components-panel--default": {
+          "id": "components-panel--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => <Panel\n  variant=\"sunken\"\n  label=\"Statute\"\n  className=\"max-w-width35\"\n>\n  <PanelText paragraphs={statute.slice(0, 2)} className={args.tab ? 'pl-xxxl' : undefined} />\n</Panel>;",
+          "template": [
+            "const Default = (args) => <Panel",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n  variant=\"sunken\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Statute\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n  className=\"max-w-width35\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "label",
+                "className",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <PanelText paragraphs={statute.slice(0, 2)} className={args.tab ? 'pl-xxxl' : undefined} />\n</Panel>;"
+          ],
+          "description": "Running text in a `sunken` panel."
+        },
+        "components-panel--lit": {
+          "id": "components-panel--lit",
+          "name": "Lit",
+          "snippet": "const Lit = () => (\n  <Panel variant=\"lit\" label=\"Record\" className=\"p-xxxl\">\n    <DataList title={record.title} rows={record.rows.slice(0, 4)} />\n  </Panel>\n);",
+          "template": [
+            "const Lit = () => (\n  <Panel variant=\"lit\" label=\"Record\" className=\"p-xxxl\">\n    <DataList title={record.title} rows={record.rows.slice(0, 4)} />\n  </Panel>\n);"
+          ],
+          "description": "`lit`: the record, with dots of light at its edges."
+        },
+        "components-panel--with-tab": {
+          "id": "components-panel--with-tab",
+          "name": "With Tab",
+          "snippet": "const WithTab = () => (\n  <Panel tab=\"Profile\" className=\"max-w-width35\">\n    <PhotoFrame {...photosA} className=\"h-110\" />\n  </Panel>\n);",
+          "template": [
+            "const WithTab = () => (\n  <Panel tab=\"Profile\" className=\"max-w-width35\">\n    <PhotoFrame {...photosA} className=\"h-110\" />\n  </Panel>\n);"
+          ],
+          "description": "A `plain` panel with a vertical tab, over something that brings its own look."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

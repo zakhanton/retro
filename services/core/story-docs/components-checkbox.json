@@ -1,0 +1,56 @@
+{
+  "components": {
+    "components-checkbox": {
+      "id": "components-checkbox",
+      "name": "Checkbox",
+      "path": "./src/components/Checkbox/Checkbox.stories.tsx",
+      "import": "import { Checkbox, Mark } from './Checkbox';",
+      "stories": {
+        "components-checkbox--default": {
+          "id": "components-checkbox--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Checkbox label=\"Memory Test\" />;",
+          "template": [
+            "const Default = () => <Checkbox",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Memory Test\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Click it to go through the four marks."
+        },
+        "components-checkbox--marks": {
+          "id": "components-checkbox--marks",
+          "name": "Marks",
+          "snippet": "const Marks = () => (\n  <div className=\"flex flex-wrap gap-xxxl\">\n    {(Object.keys(markNames) as MarkType[]).map((mark) => (\n      <span key={mark} className=\"flex items-center gap-l text-body text-on-surface-muted\">\n        <Checkbox label=\"Memory Test\" defaultMark={mark} />\n        {markNames[mark]}\n      </span>\n    ))}\n  </div>\n);",
+          "template": [
+            "const Marks = () => (\n  <div className=\"flex flex-wrap gap-xxxl\">\n    {(Object.keys(markNames) as MarkType[]).map((mark) => (\n      <span key={mark} className=\"flex items-center gap-l text-body text-on-surface-muted\">\n        <Checkbox label=\"Memory Test\" defaultMark={mark} />\n        {markNames[mark]}\n      </span>\n    ))}\n  </div>\n);"
+          ]
+        },
+        "components-checkbox--loose-marks": {
+          "id": "components-checkbox--loose-marks",
+          "name": "Loose Marks",
+          "snippet": "const LooseMarks = () => (\n  <div className=\"flex flex-wrap items-center gap-xxxl\">\n    <Mark type=\"cross\" tone=\"danger\" label=\"Refused\" />\n    <Mark type=\"cross\" tone=\"faded\" label=\"Refusal withdrawn\" />\n    <Mark type=\"slash\" label=\"One warning\" />\n    <Mark type=\"slash\" count={3} label=\"Three warnings\" />\n    <Mark type=\"check\" label=\"Confirmed\" />\n  </div>\n);",
+          "template": [
+            "const LooseMarks = () => (\n  <div className=\"flex flex-wrap items-center gap-xxxl\">\n    <Mark type=\"cross\" tone=\"danger\" label=\"Refused\" />\n    <Mark type=\"cross\" tone=\"faded\" label=\"Refusal withdrawn\" />\n    <Mark type=\"slash\" label=\"One warning\" />\n    <Mark type=\"slash\" count={3} label=\"Three warnings\" />\n    <Mark type=\"check\" label=\"Confirmed\" />\n  </div>\n);"
+          ],
+          "description": "`Mark`: put straight into a cell, without a box."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,3362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components Manifest</title>
+  <style>
+      :root {
+          --bg: #0b0c10;
+          --panel: #121318;
+          --muted: #9aa0a6;
+          --fg: #e8eaed;
+          --ok: #22c55e;
+          --info: #1e88e5;
+          --err: #c62828;
+          --ok-bg: #0c1a13;
+          --info-bg: #0c1624;
+          --err-bg: #1a0e0e;
+          --chip: #1f2330;
+          --border: #2b2f3a;
+          --link: #8ab4f8;
+          --active-ring: 1px; /* 1px active ring for pills and toggles */
+      }
+
+      * {
+          box-sizing: border-box;
+      }
+
+      html,
+      body {
+          margin: 0;
+          background: var(--bg);
+          color: var(--fg);
+          font: 14px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Ubuntu,
+          Cantarell,
+          'Helvetica Neue',
+          Arial,
+          'Noto Sans';
+      }
+
+      .wrap {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 16px 20px;
+      }
+
+      header {
+          position: sticky;
+          top: 0;
+          backdrop-filter: blur(6px);
+          background: color-mix(in srgb, var(--bg) 84%, transparent);
+          border-bottom: 1px solid var(--border);
+          z-index: 10;
+      }
+
+      h1 {
+          font-size: 20px;
+          margin: 0 0 6px;
+      }
+
+      .summary {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          align-items: center;
+      }
+
+      /* Top filter pills */
+      .filter-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          background: var(--panel);
+          text-decoration: none;
+          cursor: pointer;
+          user-select: none;
+          color: var(--fg);
+      }
+
+      .filter-pill.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: color-mix(in srgb, var(--ok) 18%, #000);
+      }
+
+      .filter-pill.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+      }
+
+      .filter-pill.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+      }
+
+      .filter-pill.all {
+          color: #d7dbe0;
+          border-color: var(--border);
+          background: var(--panel);
+      }
+
+      .filter-pill[aria-disabled='true'] {
+          cursor: default;
+          text-decoration: none;
+      }
+
+      .filter-pill:focus,
+      .filter-pill:active {
+          outline: none;
+          box-shadow: none;
+      }
+
+      /* Selected top pill ring via :target */
+      #filter-all:target ~ header .filter-pill[data-k='all'],
+      #filter-errors:target ~ header .filter-pill[data-k='errors'],
+      #filter-infos:target ~ header .filter-pill[data-k='infos'],
+      #filter-story-errors:target ~ header .filter-pill[data-k='story-errors'],
+      #filter-story-warnings:target ~ header .filter-pill[data-k='story-warnings'],
+      #filter-no-api:target ~ header .filter-pill[data-k='no-api'],
+      #filter-doc-errors:target ~ header .filter-pill[data-k='docs'],
+      #filter-docs:target ~ header .filter-pill[data-k='docs'] {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Hidden targets for filtering */
+      #filter-all,
+      #filter-errors,
+      #filter-infos,
+      #filter-story-errors,
+      #filter-story-warnings,
+      #filter-no-api,
+      #filter-doc-errors,
+      #filter-docs {
+          display: none;
+      }
+
+      main {
+          padding: 36px 0 40px;
+      }
+
+      .grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 18px;
+      }
+
+      /* one card per row */
+
+      .card {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          /* Keep a deep-linked card clear of the sticky header when scrolled into view */
+          scroll-margin-top: 110px;
+      }
+
+      /* Highlight the card deep-linked via components.html#<manifest-id> */
+      .card:target {
+          box-shadow: 0 0 0 2px var(--info);
+          border-color: var(--info);
+      }
+
+      .head {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+      }
+
+      .title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+      }
+
+      .title h2 {
+          font-size: 16px;
+          margin: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .meta {
+          font-size: 12px;
+          color: var(--muted);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .kv {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+      }
+
+      .chip {
+          font-size: 12px;
+          padding: 4px 8px;
+          border-radius: 999px;
+          background: var(--chip);
+          border: 1px solid var(--border);
+      }
+
+      .hint {
+          color: var(--muted);
+          font-size: 12px;
+      }
+
+      .badges {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      /* Per-card badges: labels become toggles when clickable */
+      .badge {
+          font-size: 12px;
+          padding: 3px 8px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--chip);
+          color: #d7dbe0;
+      }
+
+      .badge.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+      }
+
+      .badge.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+      }
+
+      .badge.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .snippet-warning {
+          margin-top: 8px;
+          padding: 8px 10px;
+          border-radius: 8px;
+          border: 1px solid color-mix(in srgb, var(--info) 45%, var(--border));
+          background: var(--info-bg);
+          color: #b3d9ff;
+          font-size: 12px;
+      }
+
+      .as-toggle {
+          cursor: pointer;
+      }
+
+      /* 1px ring on active toggle */
+      .tg-err:checked + label.as-toggle,
+      .tg-info:checked + label.as-toggle,
+      .tg-stories:checked + label.as-toggle,
+      .tg-docs:checked + label.as-toggle,
+      .tg-subcomponents:checked + label.as-toggle,
+      .tg-content:checked + label.as-toggle,
+      .tg-props:checked + label.as-toggle {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Panels: hidden by default, shown when respective toggle checked */
+      .panels {
+          display: grid;
+          gap: 10px;
+      }
+
+      .panel {
+          display: none;
+      }
+
+      .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+
+      .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-props:checked ~ .panels .panel-props {
+          display: grid;
+      }
+
+      /* Colored notes for API error + info */
+      .note {
+          padding: 12px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+      }
+
+      .note.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+          color: #ffd1d4;
+      }
+
+      .note.info {
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+          color: #d6e8ff;
+      }
+
+      .note.ok {
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: var(--ok-bg);
+          color: var(--fg);
+      }
+
+      .note-title {
+          font-weight: 600;
+          margin-bottom: 6px;
+      }
+
+      .note-body {
+          white-space: normal;
+      }
+
+      /* Story error cards */
+      .ex {
+          padding: 10px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: #0f131b;
+      }
+
+      .ex.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          display: inline-block;
+      }
+
+      .dot-ok {
+          background: var(--ok);
+      }
+
+      .dot-err {
+          background: var(--err);
+      }
+
+      .ex-name {
+          font-weight: 600;
+      }
+
+      /* Error groups (visible in errors filter) */
+      .error-groups {
+          display: none;
+          margin-bottom: 16px;
+      }
+
+      .group {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          overflow: hidden;
+      }
+
+      .group + .group {
+          margin-top: 12px;
+      }
+
+      .group-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          cursor: pointer;
+          border-bottom: 1px solid var(--border);
+      }
+
+      .group-header:hover {
+          background: #141722;
+      }
+
+      .group-title {
+          font-weight: 600;
+          flex: 1;
+      }
+
+      .group-count {
+          font-size: 12px;
+          color: var(--muted);
+      }
+
+      .group-cards {
+          display: none;
+          padding: 12px;
+      }
+
+      .group .card {
+          margin: 12px 0;
+      }
+
+      .group .card:first-child {
+          margin-top: 0;
+      }
+
+      .group .card:last-child {
+          margin-bottom: 0;
+      }
+
+      /* caret rotation */
+      .group-tg:checked + label .caret {
+          transform: rotate(90deg);
+      }
+
+      .caret {
+          transition: transform 0.15s ease;
+      }
+
+      /* toggle body */
+      .group-tg:checked ~ .group-cards {
+          display: block;
+      }
+
+      /* CSS-only filtering of cards via top pills */
+      #filter-errors:target ~ main .card:not(.has-error):not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-infos:target ~ main .card:not(.has-info) {
+          display: none;
+      }
+
+      #filter-story-errors:target ~ main .card:not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-story-warnings:target ~ main .card:not(.has-story-warning) {
+          display: none;
+      }
+
+      #filter-no-api:target ~ main .card:not(.missing-api) {
+          display: none;
+      }
+
+      #filter-doc-errors:target ~ main .card:not(.has-doc-error) {
+          display: none;
+      }
+
+      #filter-docs:target ~ main .card:has(> .tg-docs),
+      #filter-docs:target ~ main .card.is-doc {
+          display: block;
+      }
+
+      #filter-docs:target ~ main .card:not(:has(> .tg-docs)):not(.is-doc) {
+          display: none;
+      }
+
+      #filter-all:target ~ main .card {
+          display: block;
+      }
+
+      /* In errors view, hide standalone component-error cards in the regular grid (they will appear in groups) */
+      #filter-errors:target ~ main .grid .card.has-error {
+          display: none;
+      }
+
+      /* Show grouped section only in errors view */
+      #filter-errors:target ~ main .error-groups {
+          display: block;
+      }
+
+      /* Section titles */
+      .section-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--muted);
+          margin: 24px 0 12px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid var(--border);
+      }
+      .section-title:first-child {
+          margin-top: 0;
+      }
+
+      /* When a toggle is checked, show the corresponding panel */
+      .card > .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+      
+      .card > .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+      }
+      
+      .card > .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+      }
+
+      .card > .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+      }
+
+      .card > .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+      }
+
+      .card > .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+      }
+
+      /* Add vertical spacing around panels only when any panel is visible */
+      .card > .tg-err:checked ~ .panels,
+      .card > .tg-info:checked ~ .panels,
+      .card > .tg-stories:checked ~ .panels,
+      .card > .tg-docs:checked ~ .panels,
+      .card > .tg-subcomponents:checked ~ .panels,
+      .card > .tg-content:checked ~ .panels,
+      .card > .tg-props:checked ~ .panels {
+          margin: 10px 0;
+      }
+
+      /* Optional: a subtle 1px ring on the active badge, using :has() if available */
+      @supports selector(.card:has(.tg-err:checked)) {
+          .card:has(.tg-err:checked) label[for$='-err'],
+          .card:has(.tg-info:checked) label[for$='-info'],
+          .card:has(.tg-stories:checked) label[for$='-stories'],
+          .card:has(.tg-docs:checked) label[for$='-docs'],
+          .card:has(.tg-subcomponents:checked) label[for$='-subcomponents'],
+          .card:has(.tg-content:checked) label[for$='-content'],
+          .card:has(.tg-props:checked) label[for$='-props'] {
+              box-shadow: 0 0 0 1px currentColor;
+              border-color: currentColor;
+          }
+      }
+
+      /* Wrap long lines in code blocks at ~120 characters */
+      pre, code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      pre {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+          overflow-x: auto; /* fallback for extremely long tokens */
+          margin: 8px 0 0;
+      }
+      pre > code {
+          display: block;
+          white-space: inherit;
+          overflow-wrap: inherit;
+          word-break: inherit;
+          inline-size: min(100%, 120ch);
+      }
+
+      /* MDX content container for docs */
+      .mdx-content {
+          background: #0f131b;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 12px;
+          max-height: 400px;
+          overflow-y: auto;
+          margin-top: 8px;
+      }
+  </style>
+</head>
+<body>
+<!-- Hidden targets for the top-level filters -->
+<span id="filter-all"></span>
+<span id="filter-errors"></span>
+<span id="filter-infos"></span>
+<span id="filter-story-errors"></span>
+<span id="filter-story-warnings"></span>
+<span id="filter-no-api"></span>
+<span id="filter-doc-errors"></span>
+<span id="filter-docs"></span>
+<header>
+  <div class="wrap">
+    <h1>Manifest Debugger</h1>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">20 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">1/20 info</a><span class="filter-pill ok" aria-disabled="true">54 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">8/54 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="note ok" style="margin-bottom: 16px;">
+              Using <code>react-component-meta</code>. Generation took <strong>0.0s</strong>.
+            </div>
+    <h2 class="section-title">Components</h2>
+    <div class="grid" role="list">
+      
+<article
+  id="components-bitmap"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Bitmap">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Bitmap</h2>
+      <div class="badges">
+        <label for="c-0-components-bitmap-props" class="badge ok as-toggle">6 prop types</label>
+        
+        <label for="c-0-components-bitmap-stories" class="badge ok as-toggle">5 stories · 5 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Bitmap/Bitmap.stories.tsx">components-bitmap · ./src/components/Bitmap/Bitmap.stories.tsx</div>
+    
+    <div class="hint">A picture made of dots. Drawn for the size it is shown at, so a dot is never stretched.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-0-components-bitmap-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-0-components-bitmap-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">6 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Bitmap/Bitmap.tsx::Bitmap</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * What the picture shows: &quot;Right profile&quot;. Leave it empty for decoration.
+ */
+alt: string
+
+/**
+ * Sets the size of the box.
+ */
+className?: string
+
+/**
+ * Size of a dot in px. 2 (default) is the dot of the whole system. The largest ones are for a picture that is still coming in.
+ */
+dot?: 2 | 4 | 6 | 8 | 12 | 16 | 24 = 2
+
+/**
+ * Shades of a photo. 4 (default) reads best, 2 is the harshest.
+ */
+shades?: 2 | 3 | 4 = 4
+
+/**
+ * A picture for `photo` (its colors are read as shades of gray), a picture with a transparent background for `print`.
+ */
+src: string
+
+/**
+ * `photo` (default): shades of the `photo` colors, fills its box from the top. `print`: one ink, the `scan` color, fits into its box.
+ */
+variant?: &quot;photo&quot; | &quot;print&quot; = &#39;photo&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Bitmap } from './Bitmap';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;Bitmap variant=&quot;photo&quot; shades={4} dot={2} className=&quot;h-96 w-52&quot; /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...photosA.front` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Shades</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">Four, three and two shades.</div>
+              <pre><code>const Shades = (args) =&gt; (
+  &lt;div className=&quot;flex flex-wrap gap-xl&quot;&gt;
+    {([4, 3, 2] as const).map((shades) =&gt; (
+      &lt;Bitmap key={shades} {...args} {...photosA.profile} shades={shades} /&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...photosA.front` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Dots</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">Dots of 2, 4 and 6px. The system uses 2px, larger dots are for pictures that only set a mood.</div>
+              <pre><code>const Dots = (args) =&gt; (
+  &lt;div className=&quot;flex flex-wrap gap-xl&quot;&gt;
+    {([2, 4, 6] as const).map((dot) =&gt; (
+      &lt;Bitmap key={dot} {...args} dot={dot} /&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...photosA.front` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Print</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">`print`: one ink on a transparent background.</div>
+              <pre><code>const Print = () =&gt; (
+  &lt;div className=&quot;flex flex-wrap gap-xl&quot;&gt;
+    {prints.slice(0, 4).map((p) =&gt; (
+      &lt;Bitmap key={p.label} src={p.src} alt={p.label} variant=&quot;print&quot; className=&quot;size-32&quot; /&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...photosA.front` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Cyan</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">The same picture in the Cyan tone: the shades come from the tokens.</div>
+              <pre><code>const Cyan = () =&gt; &lt;div data-tone=&quot;cyan&quot;&gt;
+  &lt;Bitmap variant=&quot;photo&quot; shades={4} dot={2} className=&quot;h-96 w-52&quot; /&gt;
+&lt;/div&gt;;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...photosA.front` could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-button"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Button">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Button</h2>
+      <div class="badges">
+        <label for="c-1-components-button-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-1-components-button-info" class="badge info as-toggle">1 info</label>
+        <label for="c-1-components-button-stories" class="badge ok as-toggle">5 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Button/Button.stories.tsx">components-button · ./src/components/Button/Button.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-1-components-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-components-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-1-components-button-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Button/Button.tsx::Button</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Button text, Title Case. One capital letter for `letter`.
+ */
+children: ReactNode
+
+/**
+ * Toggle state. The selected letter gets a frame and lights up.
+ */
+pressed?: boolean
+
+/**
+ * `s` 24px, `m` 32px (default), or `bar`: as tall as the bar it stands in. `letter` has one size.
+ */
+size?: &quot;s&quot; | &quot;m&quot; | &quot;bar&quot; = &#39;m&#39;
+
+/**
+ * `primary` main action, `secondary` filled block (default), `ghost` low emphasis, `letter` one option of a letter choice.
+ */
+variant?: &quot;primary&quot; | &quot;secondary&quot; | &quot;ghost&quot; | &quot;letter&quot; = &#39;secondary&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, LetterChoice } from './Button';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;Button variant=&quot;primary&quot; size=&quot;m&quot;&gt;Open File&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variants</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Variants = () =&gt; (
+  &lt;div className=&quot;flex flex-wrap items-center gap-xl&quot;&gt;
+    &lt;Button variant=&quot;primary&quot;&gt;Open File&lt;/Button&gt;
+    &lt;Button variant=&quot;secondary&quot;&gt;System&lt;/Button&gt;
+    &lt;Button variant=&quot;ghost&quot;&gt;Compare Scans&lt;/Button&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sizes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`s`, `m`, and `bar` inside a `height3` bar.</div>
+              <pre><code>const Sizes = () =&gt; (
+  &lt;div className=&quot;flex flex-wrap items-center gap-xl&quot;&gt;
+    &lt;Button size=&quot;s&quot;&gt;System&lt;/Button&gt;
+    &lt;Button size=&quot;m&quot;&gt;System&lt;/Button&gt;
+    &lt;div className=&quot;flex h-height3 border border-line pr-xxxl&quot;&gt;
+      &lt;Button size=&quot;bar&quot;&gt;System&lt;/Button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; (
+  &lt;div className=&quot;flex flex-wrap items-center gap-xl&quot;&gt;
+    &lt;Button variant=&quot;primary&quot; disabled&gt;Open File&lt;/Button&gt;
+    &lt;Button variant=&quot;secondary&quot; disabled&gt;System&lt;/Button&gt;
+    &lt;Button variant=&quot;ghost&quot; disabled&gt;Compare Scans&lt;/Button&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Letter</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`LetterChoice`: the selected letter has a frame and glows. Click a letter to change it.</div>
+              <pre><code>const Letter = () =&gt; &lt;Letters /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="templates-casefile"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="CaseFile">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> CaseFile</h2>
+      <div class="badges">
+        <label for="c-2-templates-casefile-props" class="badge ok as-toggle">11 prop types</label>
+        
+        <label for="c-2-templates-casefile-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/templates/CaseFile/CaseFile.stories.tsx">templates-casefile · ./src/templates/CaseFile/CaseFile.stories.tsx</div>
+    
+    <div class="hint">One screen with everything on file about one subject.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-2-templates-casefile-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-2-templates-casefile-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">11 prop types</span>
+            </div>
+            <pre><code>Component: src/templates/CaseFile/CaseFile.tsx::CaseFile</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Under the photos: a `sunken` `Panel` with running text.
+ */
+aside?: ReactNode
+
+/**
+ * Bottom bar, from the left: a System button or status blocks.
+ */
+footer?: ReactNode
+
+/**
+ * A `FormGrid`.
+ */
+form: ReactNode
+
+/**
+ * Left of the serial number: a `LetterChoice`.
+ */
+heading?: ReactNode
+
+/**
+ * Letters of the mark at the top left.
+ */
+mark: string
+
+/**
+ * A `Panel` with a `PhotoFrame`.
+ */
+photos: ReactNode
+
+/**
+ * The main record: a `lit` `Panel` with a `DataList`. Fills the height that is left.
+ */
+record: ReactNode
+
+/**
+ * A `ScanStrip`.
+ */
+scans: ReactNode
+
+/**
+ * Serial number, the title of the screen.
+ */
+serial: string
+
+/**
+ * Color mode of the whole screen. Defaults to `green`.
+ */
+tone?: &quot;green&quot; | &quot;cyan&quot; = &#39;green&#39;
+
+/**
+ * Version or status next to the mark.
+ */
+version?: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { CaseFile } from './CaseFile';
+import { ExampleCaseFile } from '../../docs/examples/caseFile';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Everything in it is live: the letters, checkboxes and fingerprints can be clicked.</div>
+              <pre><code>const Default = ({ tone, mark, version, serial }) =&gt; &lt;ExampleCaseFile {...{ tone, mark, version, serial }} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Phone (384px): one column. Photos move up, right under the serial number.</div>
+              <pre><code>const Mobile = ({ tone, mark, version, serial }) =&gt; &lt;ExampleCaseFile {...{ tone, mark, version, serial }} /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-checkbox"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Checkbox">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Checkbox</h2>
+      <div class="badges">
+        <label for="c-3-components-checkbox-props" class="badge ok as-toggle">7 prop types</label>
+        
+        <label for="c-3-components-checkbox-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Checkbox/Checkbox.stories.tsx">components-checkbox · ./src/components/Checkbox/Checkbox.stories.tsx</div>
+    
+    <div class="hint">A box with four marks: empty, checked, struck out or crossed in red.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-3-components-checkbox-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-3-components-checkbox-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">7 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Checkbox/Checkbox.tsx::Checkbox</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * First mark, when the checkbox keeps it itself. Defaults to `open`.
+ */
+defaultMark?: &quot;open&quot; | &quot;slash&quot; | &quot;cross&quot; | &quot;check&quot; = &#39;open&#39;
+
+/**
+ * What is checked, Title Case. Not shown: it is the tooltip and the accessible name.
+ */
+label: string
+
+/**
+ * Mark in the box, when the parent keeps it.
+ */
+mark?: &quot;open&quot; | &quot;slash&quot; | &quot;cross&quot; | &quot;check&quot;
+
+/**
+ * Marks a click goes through, in order. Defaults to open, check, slash, cross.
+ */
+marks?: MarkType[] = [&#39;open&#39;, &#39;check&#39;, &#39;slash&#39;, &#39;cross&#39;]
+
+/**
+ * Called with the next mark on every click.
+ */
+onMarkChange?: (mark: MarkType) =&gt; void
+
+/**
+ * Shows the mark without letting people change it.
+ */
+readOnly?: boolean</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Checkbox, Mark } from './Checkbox';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Click it to go through the four marks.</div>
+              <pre><code>const Default = () =&gt; &lt;Checkbox label=&quot;Memory Test&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Marks</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Marks = () =&gt; (
+  &lt;div className=&quot;flex flex-wrap gap-xxxl&quot;&gt;
+    {(Object.keys(markNames) as MarkType[]).map((mark) =&gt; (
+      &lt;span key={mark} className=&quot;flex items-center gap-l text-body text-on-surface-muted&quot;&gt;
+        &lt;Checkbox label=&quot;Memory Test&quot; defaultMark={mark} /&gt;
+        {markNames[mark]}
+      &lt;/span&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Loose Marks</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`Mark`: put straight into a cell, without a box.</div>
+              <pre><code>const LooseMarks = () =&gt; (
+  &lt;div className=&quot;flex flex-wrap items-center gap-xxxl&quot;&gt;
+    &lt;Mark type=&quot;cross&quot; tone=&quot;danger&quot; label=&quot;Refused&quot; /&gt;
+    &lt;Mark type=&quot;cross&quot; tone=&quot;faded&quot; label=&quot;Refusal withdrawn&quot; /&gt;
+    &lt;Mark type=&quot;slash&quot; label=&quot;One warning&quot; /&gt;
+    &lt;Mark type=&quot;slash&quot; count={3} label=&quot;Three warnings&quot; /&gt;
+    &lt;Mark type=&quot;check&quot; label=&quot;Confirmed&quot; /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-datalist"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DataList">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> DataList</h2>
+      <div class="badges">
+        <label for="c-4-components-datalist-props" class="badge ok as-toggle">3 prop types</label>
+        
+        <label for="c-4-components-datalist-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/DataList/DataList.stories.tsx">components-datalist · ./src/components/DataList/DataList.stories.tsx</div>
+    
+    <div class="hint">The record: names on the left, values on the right, a line under every row.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-4-components-datalist-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-4-components-datalist-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src/components/DataList/DataList.tsx::DataList</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * Rows in order. `null` leaves a blank ruled line between two groups.
+ */
+rows: (DataRow | null)[]
+
+/**
+ * Title on the first line, such as the name on file.
+ */
+title?: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { DataList } from './DataList';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">With a title, a continued value (&quot;Defence Prog.&quot;) and a blank line between groups.</div>
+              <pre><code>const Default = () =&gt; (
+  &lt;DataList
+    title=&quot;NEXUS8 TON1TO&quot;
+    rows={[
+      { label: &#39;Incept Date&#39;, value: &#39;26 SEP..2011&#39; },
+      { label: &#39;Function&#39;, value: &#39;Combat&#39; },
+      { value: &#39;Defence Prog.&#39; },
+      { label: &#39;Physical State&#39;, value: &#39;LEV A&#39; },
+      { label: &#39;Mental State&#39;, value: &#39;LEV A&#39; },
+      { label: &#39;Date Arrested&#39;, value: &#39;11/12/2017&#39; },
+      { label: &#39;Arrest Number&#39;, value: &#39;40122&#39; },
+      { label: &#39;Charge&#39;, value: &#39;Homicide&#39; },
+      null,
+      { label: &#39;Murder Count&#39;, value: &#39;3&#39; },
+      { label: &#39;Known Associates&#39;, value: &#39;Sapper&#39; },
+      { label: &#39;Offworld Status&#39;, value: &#39;Active&#39; },
+    ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Short</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A few rows without a title.</div>
+              <pre><code>const Short = () =&gt; (
+  &lt;DataList
+    title={undefined}
+    rows={[{ label: &#39;Arrest Number&#39;, value: &#39;40122&#39; }, { label: &#39;Offworld Status&#39;, value: &#39;Active&#39; }]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Narrow</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Narrow: a value that doesn&#39;t fit moves under its label.</div>
+              <pre><code>const Narrow = (args) =&gt; &lt;div className=&quot;w-60&quot;&gt;
+  &lt;DataList title=&quot;NEXUS8 TON1TO&quot; rows={args.rows.slice(0, 5)} /&gt;
+&lt;/div&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-develop"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Develop">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Develop</h2>
+      <div class="badges">
+        <label for="c-5-components-develop-props" class="badge ok as-toggle">6 prop types</label>
+        
+        <label for="c-5-components-develop-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Develop/Develop.stories.tsx">components-develop · ./src/components/Develop/Develop.stories.tsx</div>
+    
+    <div class="hint">A picture that comes in as large dots when it is first in view, and ends as the original, with nothing on top of it.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-5-components-develop-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-5-components-develop-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">6 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Develop/Develop.tsx::Develop</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * What the picture shows. Leave it empty when the text or the control around it says so.
+ */
+alt: string
+
+className?: string
+
+/**
+ * Fills a box with a fixed shape, cut at the bottom. `className` sets the shape.
+ */
+fill?: boolean
+
+height?: number
+
+src: string
+
+/**
+ * Size of the file in px. It keeps the place free while the picture loads. Not needed with `fill`.
+ */
+width?: number</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Develop } from './Develop';
+import { photosA } from '../../docs/examples/caseFile';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Comes in once. Reload the story to see it again.</div>
+              <pre><code>const Default = () =&gt; (
+  &lt;Develop
+    src={photosA.front.src}
+    alt=&quot;Portrait from the front&quot;
+    width={440}
+    height={720}
+    className=&quot;max-w-width14&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Fill</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`fill`: the box has the shape, the picture is cut at the bottom.</div>
+              <pre><code>const Fill = () =&gt; (
+  &lt;Develop
+    src={photosA.front.src}
+    alt=&quot;Portrait from the front&quot;
+    width={undefined}
+    height={undefined}
+    className=&quot;aspect-16/9 max-w-width35&quot;
+    fill
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-dotchart"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DotChart">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> DotChart</h2>
+      <div class="badges">
+        <label for="c-6-components-dotchart-props" class="badge ok as-toggle">3 prop types</label>
+        
+        <label for="c-6-components-dotchart-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/DotChart/DotChart.stories.tsx">components-dotchart · ./src/components/DotChart/DotChart.stories.tsx</div>
+    
+    <div class="hint">Small amounts, one block for each.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-6-components-dotchart-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-6-components-dotchart-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src/components/DotChart/DotChart.tsx::DotChart</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * Columns in order. Leave a 0 for a day with nothing, so the gaps show.
+ */
+data: { label: string; value: number; name: string; }[]
+
+/**
+ * What is counted, for screen readers: &quot;Commits per day&quot;.
+ */
+label: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { DotChart } from './DotChart';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;DotChart
+    label=&quot;Calls per day&quot;
+    data={[3, 8, 0, 14, 11, 6, 2, 0, 9, 17].map((value, i) =&gt; ({ label: String(i + 1), name: `November ${i + 1}`, value }))}
+    className=&quot;max-w-width35&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-folder"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Folder">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Folder</h2>
+      <div class="badges">
+        <label for="c-7-components-folder-props" class="badge ok as-toggle">9 prop types</label>
+        
+        <label for="c-7-components-folder-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Folder/Folder.stories.tsx">components-folder · ./src/components/Folder/Folder.stories.tsx</div>
+    
+    <div class="hint">One piece of work as an office file: the back with its label and the ring for a finger, and the cover with a picture.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-7-components-folder-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-7-components-folder-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">9 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Folder/Folder.tsx::Folder</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * Picture on the front. Comes in as dots and ends as the original.
+ */
+cover: string
+
+href: string
+
+/**
+ * Number of the case: &quot;03&quot;.
+ */
+number: string
+
+/**
+ * What the person did, Title Case: &quot;Product Designer&quot;.
+ */
+role: string
+
+/**
+ * One sentence: what the case is about.
+ */
+text: string
+
+/**
+ * Name of the case.
+ */
+title: string
+
+/**
+ * Text beside the picture from 768px container width, for the one folder that comes first.
+ */
+wide?: boolean
+
+/**
+ * When: &quot;2019–2021&quot;.
+ */
+years: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Folder } from './Folder';
+import { photosA } from '../../docs/examples/caseFile';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;Folder
+    number=&quot;03&quot;
+    title=&quot;Nexus&quot;
+    text=&quot;A test that takes twenty questions, and the room it happens in.&quot;
+    years=&quot;2019–2021&quot;
+    role=&quot;Product Designer&quot;
+    cover={photosA.front.src}
+    href=&quot;#nexus&quot;
+    className=&quot;max-w-width35&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Wide</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`wide`: the label beside the picture, for the first folder of a shelf.</div>
+              <pre><code>const Wide = () =&gt; (
+  &lt;Folder
+    number=&quot;03&quot;
+    title=&quot;Nexus&quot;
+    text=&quot;A test that takes twenty questions, and the room it happens in.&quot;
+    years=&quot;2019–2021&quot;
+    role=&quot;Product Designer&quot;
+    cover={photosA.front.src}
+    href=&quot;#nexus&quot;
+    className={undefined}
+    wide
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Shelf</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Folders stand in a grid and share the height of their row.</div>
+              <pre><code>const Shelf = () =&gt; &lt;div className=&quot;grid grid-cols-1 gap-xl cq-md:grid-cols-2&quot;&gt;
+  &lt;Folder
+    number=&quot;03&quot;
+    title=&quot;Nexus&quot;
+    text=&quot;A test that takes twenty questions, and the room it happens in.&quot;
+    years=&quot;2019–2021&quot;
+    role=&quot;Product Designer&quot;
+    cover={photosA.front.src}
+    href=&quot;#nexus&quot;
+    className=&quot;max-w-width35&quot;
+  /&gt;
+  &lt;Folder
+    years=&quot;2019–2021&quot;
+    role=&quot;Product Designer&quot;
+    href=&quot;#nexus&quot;
+    className=&quot;max-w-width35&quot;
+    number=&quot;04&quot;
+    title=&quot;Spinner&quot;
+    text=&quot;Short.&quot;
+    cover={photosA.profile.src}
+  /&gt;
+&lt;/div&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-formgrid"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="FormGrid">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> FormGrid</h2>
+      <div class="badges">
+        <label for="c-8-components-formgrid-props" class="badge ok as-toggle">3 prop types</label>
+        
+        <label for="c-8-components-formgrid-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/FormGrid/FormGrid.stories.tsx">components-formgrid · ./src/components/FormGrid/FormGrid.stories.tsx</div>
+    
+    <div class="hint">Ruled form on 48 columns. Cells share their lines.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-8-components-formgrid-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-8-components-formgrid-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src/components/FormGrid/FormGrid.tsx::FormGrid</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * `FormCell`s, in reading order.
+ */
+children: ReactNode
+
+className?: string
+
+/**
+ * Name of the form, for screen readers.
+ */
+label: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Checkbox } from '../Checkbox';
+import { FormCell, FormGrid } from './FormGrid';
+import { IntakeForm } from '../../docs/examples/caseFile';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;IntakeForm /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Cells</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">One cell of each kind: empty, with a checkbox, two rows tall, and with a word.</div>
+              <pre><code>const Cells = () =&gt; (
+  &lt;FormGrid label=&quot;Cell examples&quot;&gt;
+    &lt;FormCell label=&quot;Unit Class&quot; span={16} glyph=&quot;glyph-1&quot; /&gt;
+    &lt;FormCell label=&quot;Memory Test&quot; span={16} glyph=&quot;glyph-2&quot; end={&lt;Checkbox label=&quot;Memory Test&quot; /&gt;} /&gt;
+    &lt;FormCell label=&quot;Release Order&quot; span={16} rows={2} glyph=&quot;glyph-4&quot; end={&lt;Checkbox label=&quot;Release Order&quot; defaultMark=&quot;cross&quot; /&gt;} /&gt;
+    &lt;FormCell label=&quot;Case Officer&quot; span={32} glyph=&quot;glyph-3&quot;&gt;
+      Rivera
+    &lt;/FormCell&gt;
+  &lt;/FormGrid&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-icon"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Icon">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Icon</h2>
+      <div class="badges">
+        <label for="c-9-components-icon-props" class="badge ok as-toggle">4 prop types</label>
+        
+        <label for="c-9-components-icon-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Icon/Icon.stories.tsx">components-icon · ./src/components/Icon/Icon.stories.tsx</div>
+    
+    <div class="hint">Icon drawn in dots. Takes the text color.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-9-components-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-9-components-icon-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Icon/Icon.tsx::Icon</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * Size of a dot in px: 2 (default) is the dot of the whole system. The icon is as large as its drawing.
+ */
+dot?: 2 | 4 | 6 = 2
+
+/**
+ * Accessible name. Leave it out for decoration: the icon is then hidden from screen readers.
+ */
+label?: string
+
+/**
+ * Icon name: a mark (`cross`, `slash`, `check`), `plus`, `home`, `ring`, `dot`, or a corner glyph (`glyph-1` … `glyph-8`).
+ */
+name: &quot;check&quot; | &quot;cross&quot; | &quot;dot&quot; | &quot;glyph-1&quot; | &quot;glyph-2&quot; | &quot;glyph-3&quot; | &quot;glyph-4&quot; | &quot;glyph-5&quot; | &quot;glyph-6&quot; | &quot;glyph-7&quot; | &quot;glyph-8&quot; | &quot;home&quot; | &quot;plus&quot; | &quot;ring&quot; | &quot;slash&quot;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Icon } from './Icon';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;Icon name=&quot;cross&quot; dot={4} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">All</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The whole set.</div>
+              <pre><code>const All = () =&gt; (
+  &lt;ul className=&quot;flex flex-wrap gap-xxl&quot;&gt;
+    {iconNames.map((name) =&gt; (
+      &lt;li key={name} className=&quot;flex flex-col items-center gap-m text-body text-on-surface-muted&quot;&gt;
+        &lt;span className=&quot;flex h-12 items-center&quot;&gt;
+          &lt;Icon name={name} dot={4} className=&quot;text-on-surface&quot; /&gt;
+        &lt;/span&gt;
+        {name}
+      &lt;/li&gt;
+    ))}
+  &lt;/ul&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-ledtext"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="LedText">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> LedText</h2>
+      <div class="badges">
+        <label for="c-10-components-ledtext-props" class="badge ok as-toggle">5 prop types</label>
+        
+        <label for="c-10-components-ledtext-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/LedText/LedText.stories.tsx">components-ledtext · ./src/components/LedText/LedText.stories.tsx</div>
+    
+    <div class="hint">A title made of separate lights, like the board of a station. From 80px down to 30px as the container gets narrower.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-10-components-ledtext-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-10-components-ledtext-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src/components/LedText/LedText.tsx::LedText</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Heading level or plain text.
+ */
+as?: &quot;h1&quot; | &quot;h2&quot; | &quot;p&quot; | &quot;span&quot; = &#39;h1&#39;
+
+/**
+ * Shows the lights that are off behind the letters, across the whole width.
+ */
+board?: boolean
+
+/**
+ * One or two short words per line. Shown in capitals.
+ */
+children: string
+
+className?: string
+
+/**
+ * For a name that is written its own way, such as `sRE`: no capitals.
+ */
+keepCase?: boolean</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { LedText } from './LedText';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;LedText as=&quot;p&quot;&gt;Zero Day&lt;/LedText&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Board</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">With `board` the lights that are off show too.</div>
+              <pre><code>const Board = () =&gt; &lt;LedText as=&quot;p&quot; board&gt;Zero Day&lt;/LedText&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Keep Case</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A name that keeps its small letters.</div>
+              <pre><code>const KeepCase = () =&gt; &lt;LedText as=&quot;p&quot; keepCase&gt;sRE&lt;/LedText&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-menu"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Menu">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Menu</h2>
+      <div class="badges">
+        <label for="c-11-components-menu-props" class="badge ok as-toggle">5 prop types</label>
+        
+        <label for="c-11-components-menu-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Menu/Menu.stories.tsx">components-menu · ./src/components/Menu/Menu.stories.tsx</div>
+    
+    <div class="hint">The pages of a terminal. The current one is lit.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-11-components-menu-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-11-components-menu-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Menu/Menu.tsx::Menu</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+items: MenuItem[]
+
+/**
+ * Name of the menu, for screen readers.
+ */
+label: string
+
+/**
+ * Id of the current page.
+ */
+value?: string
+
+/**
+ * `list` (default): one under the other, with numbers. `bar`: next to each other, for the bottom of a phone.
+ */
+variant?: &quot;list&quot; | &quot;bar&quot; = &#39;list&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Menu } from './Menu';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;Menu
+    label=&quot;Pages&quot;
+    items={[
+      { id: &#39;main&#39;, label: &#39;Main&#39;, href: &#39;#main&#39; },
+      { id: &#39;work&#39;, label: &#39;Work&#39;, href: &#39;#work&#39; },
+      { id: &#39;story&#39;, label: &#39;Figma to Claude&#39;, short: &#39;Claude&#39;, href: &#39;#figma-to-claude&#39; },
+      { id: &#39;contact&#39;, label: &#39;Contact&#39;, href: &#39;#contact&#39; },
+    ]}
+    value=&quot;work&quot;
+    variant=&quot;list&quot;
+    className=&quot;max-w-width14 border border-line&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Bar</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`bar`: the same pages at the bottom of a phone, with short labels.</div>
+              <pre><code>const Bar = () =&gt; (
+  &lt;Menu
+    label=&quot;Pages&quot;
+    items={[
+      { id: &#39;main&#39;, label: &#39;Main&#39;, href: &#39;#main&#39; },
+      { id: &#39;work&#39;, label: &#39;Work&#39;, href: &#39;#work&#39; },
+      { id: &#39;story&#39;, label: &#39;Figma to Claude&#39;, short: &#39;Claude&#39;, href: &#39;#figma-to-claude&#39; },
+      { id: &#39;contact&#39;, label: &#39;Contact&#39;, href: &#39;#contact&#39; },
+    ]}
+    value=&quot;work&quot;
+    variant=&quot;bar&quot;
+    className=&quot;h-height4 max-w-width35 border border-line&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-panel"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Panel">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Panel</h2>
+      <div class="badges">
+        <label for="c-12-components-panel-props" class="badge ok as-toggle">5 prop types</label>
+        
+        <label for="c-12-components-panel-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Panel/Panel.stories.tsx">components-panel · ./src/components/Panel/Panel.stories.tsx</div>
+    
+    <div class="hint">An area of the screen, with an optional vertical tab.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-12-components-panel-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-12-components-panel-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Panel/Panel.tsx::Panel</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>children: ReactNode
+
+className?: string
+
+/**
+ * Name of the panel, for screen readers. Defaults to `tab`.
+ */
+label?: string = tab
+
+/**
+ * Vertical tab at the top left, one short word in Title Case.
+ */
+tab?: string
+
+/**
+ * `plain` no fill (default), `lit` dots of light at its edges, for the record, `sunken` the darkest fill with an outline, for running text.
+ */
+variant?: &quot;plain&quot; | &quot;lit&quot; | &quot;sunken&quot; = &#39;plain&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { DataList } from '../DataList';
+import { Panel, PanelText } from './Panel';
+import { PhotoFrame } from '../PhotoFrame';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Running text in a `sunken` panel.</div>
+              <pre><code>const Default = (args) =&gt; &lt;Panel
+  variant=&quot;sunken&quot;
+  label=&quot;Statute&quot;
+  className=&quot;max-w-width35&quot;
+&gt;
+  &lt;PanelText paragraphs={statute.slice(0, 2)} className={args.tab ? &#39;pl-xxxl&#39; : undefined} /&gt;
+&lt;/Panel&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Lit</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`lit`: the record, with dots of light at its edges.</div>
+              <pre><code>const Lit = () =&gt; (
+  &lt;Panel variant=&quot;lit&quot; label=&quot;Record&quot; className=&quot;p-xxxl&quot;&gt;
+    &lt;DataList title={record.title} rows={record.rows.slice(0, 4)} /&gt;
+  &lt;/Panel&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Tab</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A `plain` panel with a vertical tab, over something that brings its own look.</div>
+              <pre><code>const WithTab = () =&gt; (
+  &lt;Panel tab=&quot;Profile&quot; className=&quot;max-w-width35&quot;&gt;
+    &lt;PhotoFrame {...photosA} className=&quot;h-110&quot; /&gt;
+  &lt;/Panel&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-photoframe"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="PhotoFrame">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> PhotoFrame</h2>
+      <div class="badges">
+        <label for="c-13-components-photoframe-props" class="badge ok as-toggle">3 prop types</label>
+        
+        <label for="c-13-components-photoframe-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/PhotoFrame/PhotoFrame.stories.tsx">components-photoframe · ./src/components/PhotoFrame/PhotoFrame.stories.tsx</div>
+    
+    <div class="hint">Front and side photo in the slide mount of the scanner.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-13-components-photoframe-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-13-components-photoframe-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src/components/PhotoFrame/PhotoFrame.tsx::PhotoFrame</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Sets the height: the photos fill it and are cropped at the bottom.
+ */
+className?: string
+
+/**
+ * Front view, at the left.
+ */
+front: Photo
+
+/**
+ * Side view, facing right.
+ */
+profile: Photo</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { PhotoFrame } from './PhotoFrame';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;PhotoFrame className=&quot;h-110 max-w-width35&quot; /&gt;;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...photosA` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Cyan</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">The second subject, in the Cyan tone.</div>
+              <pre><code>const Cyan = () =&gt; &lt;div data-tone=&quot;cyan&quot; className=&quot;bg-surface p-l cq-sm:p-xxl&quot;&gt;
+  &lt;PhotoFrame className=&quot;h-110 max-w-width35&quot; {...photosB} /&gt;
+&lt;/div&gt;;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...photosA` could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-plate"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Plate">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Plate</h2>
+      <div class="badges">
+        <label for="c-14-components-plate-props" class="badge ok as-toggle">6 prop types</label>
+        
+        <label for="c-14-components-plate-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Plate/Plate.stories.tsx">components-plate · ./src/components/Plate/Plate.stories.tsx</div>
+    
+    <div class="hint">A picture that develops from large dots when it comes into view. A click opens it in the enhancer.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-14-components-plate-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-14-components-plate-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">6 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Plate/Plate.tsx::Plate</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * What the picture shows.
+ */
+alt: string
+
+/**
+ * One or two sentences under the picture.
+ */
+caption?: string
+
+className?: string
+
+height: number
+
+src: string
+
+/**
+ * Size of the file in px. It keeps the place free while the picture loads.
+ */
+width: number</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Plate } from './Plate';
+import { photosA } from '../../docs/examples/caseFile';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Develops when it comes into view. Click it for the enhancer.</div>
+              <pre><code>const Default = () =&gt; (
+  &lt;Plate
+    src={photosA.front.src}
+    alt=&quot;Portrait from the front&quot;
+    width={440}
+    height={720}
+    caption=&quot;Taken at the intake desk.&quot;
+    className=&quot;max-w-width14&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Without Caption</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithoutCaption = () =&gt; (
+  &lt;Plate
+    src={photosA.front.src}
+    alt=&quot;Portrait from the front&quot;
+    width={440}
+    height={720}
+    caption={undefined}
+    className=&quot;max-w-width14&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-scanstrip"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ScanStrip">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ScanStrip</h2>
+      <div class="badges">
+        <label for="c-15-components-scanstrip-props" class="badge ok as-toggle">5 prop types</label>
+        
+        <label for="c-15-components-scanstrip-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/ScanStrip/ScanStrip.stories.tsx">components-scanstrip · ./src/components/ScanStrip/ScanStrip.stories.tsx</div>
+    
+    <div class="hint">A row of equal scan cells under a thin header, such as ten fingerprints.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-15-components-scanstrip-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-15-components-scanstrip-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src/components/ScanStrip/ScanStrip.tsx::ScanStrip</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * Name of the strip, for screen readers.
+ */
+label: string
+
+/**
+ * Makes the scans selectable.
+ */
+onSelect?: (index: number) =&gt; void
+
+scans: Scan[]
+
+/**
+ * Index of the selected scan.
+ */
+selected?: number</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { ScanStrip } from './ScanStrip';
+import { prints } from '../../docs/examples/caseFile';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;ScanStrip scans={prints} label=&quot;Fingerprints&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Selection</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">With `onSelect`: click a print to select it.</div>
+              <pre><code>const Selection = () =&gt; &lt;Selectable /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Cyan</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">In the Cyan tone the same images are printed in its lighter ink.</div>
+              <pre><code>const Cyan = () =&gt; &lt;div data-tone=&quot;cyan&quot; className=&quot;bg-surface p-xxl&quot;&gt;
+  &lt;ScanStrip scans={prints} label=&quot;Fingerprints&quot; /&gt;
+&lt;/div&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Narrow</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Narrow (384px): five cells per row.</div>
+              <pre><code>const Narrow = () =&gt; &lt;div className=&quot;@container w-96 max-w-full&quot;&gt;
+  &lt;ScanStrip scans={prints} label=&quot;Fingerprints&quot; /&gt;
+&lt;/div&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="templates-terminal"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Terminal">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Terminal</h2>
+      <div class="badges">
+        <label for="c-16-templates-terminal-props" class="badge ok as-toggle">9 prop types</label>
+        
+        <label for="c-16-templates-terminal-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/templates/Terminal/Terminal.stories.tsx">templates-terminal · ./src/templates/Terminal/Terminal.stories.tsx</div>
+    
+    <div class="hint">A program with a few pages: a menu that stays and content that scrolls.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-16-templates-terminal-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-16-templates-terminal-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">9 prop types</span>
+            </div>
+            <pre><code>Component: src/templates/Terminal/Terminal.tsx::Terminal</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Right end of the top bar: one or two `Button`s.
+ */
+actions?: ReactNode
+
+children: ReactNode
+
+/**
+ * Changes when other content opens. The content then starts at its top. Defaults to `page`.
+ */
+contentKey?: string = page
+
+/**
+ * Where the mark leads. Defaults to the first page.
+ */
+home?: string
+
+/**
+ * Top left, a link: a word or two, or the `home` `Icon` with a label.
+ */
+mark: ReactNode
+
+/**
+ * Id of the page in the menu that is open.
+ */
+page: string
+
+pages: MenuItem[]
+
+/**
+ * Under the menu on a wide screen: a few short lines, such as a status.
+ */
+status?: ReactNode
+
+/**
+ * Color mode of the whole screen. Defaults to `green`.
+ */
+tone?: &quot;green&quot; | &quot;cyan&quot; | &quot;mono&quot; = &#39;green&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, DataList, Icon, LedText } from '../../components';
+import { Terminal } from './Terminal';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;Example
+  tone=&quot;green&quot;
+  mark=&quot;Retro&quot;
+  pages={[
+    { id: &#39;main&#39;, label: &#39;Main&#39;, href: &#39;#main&#39; },
+    { id: &#39;cases&#39;, label: &#39;Open Cases&#39;, short: &#39;Cases&#39;, href: &#39;#cases&#39; },
+    { id: &#39;test&#39;, label: &#39;Baseline Test&#39;, short: &#39;Test&#39;, href: &#39;#test&#39; },
+  ]}
+  page=&quot;main&quot;
+  status=&quot;Line open&quot;
+  actions={&lt;Button size=&quot;s&quot;&gt;Log Out&lt;/Button&gt;}
+&gt;
+  {null}
+&lt;/Example&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Phone (384px): the menu is a bar at the bottom.</div>
+              <pre><code>const Mobile = () =&gt; &lt;Example
+  tone=&quot;green&quot;
+  mark=&quot;Retro&quot;
+  pages={[
+    { id: &#39;main&#39;, label: &#39;Main&#39;, href: &#39;#main&#39; },
+    { id: &#39;cases&#39;, label: &#39;Open Cases&#39;, short: &#39;Cases&#39;, href: &#39;#cases&#39; },
+    { id: &#39;test&#39;, label: &#39;Baseline Test&#39;, short: &#39;Test&#39;, href: &#39;#test&#39; },
+  ]}
+  page=&quot;main&quot;
+  status=&quot;Line open&quot;
+  actions={&lt;Button size=&quot;s&quot;&gt;Log Out&lt;/Button&gt;}
+&gt;
+  {null}
+&lt;/Example&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mono</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Mono: one hue from black to white, and the home icon instead of a name.</div>
+              <pre><code>const Mono = () =&gt; &lt;Example
+  tone=&quot;mono&quot;
+  mark={&lt;Icon name=&quot;home&quot; label=&quot;Home&quot; /&gt;}
+  pages={[
+    { id: &#39;main&#39;, label: &#39;Main&#39;, href: &#39;#main&#39; },
+    { id: &#39;cases&#39;, label: &#39;Open Cases&#39;, short: &#39;Cases&#39;, href: &#39;#cases&#39; },
+    { id: &#39;test&#39;, label: &#39;Baseline Test&#39;, short: &#39;Test&#39;, href: &#39;#test&#39; },
+  ]}
+  page=&quot;main&quot;
+  status=&quot;Line open&quot;
+  actions={&lt;Button size=&quot;s&quot;&gt;Log Out&lt;/Button&gt;}
+&gt;
+  {null}
+&lt;/Example&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-timeline"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Timeline">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Timeline</h2>
+      <div class="badges">
+        <label for="c-17-components-timeline-props" class="badge ok as-toggle">5 prop types</label>
+        
+        <label for="c-17-components-timeline-stories" class="badge ok as-toggle">2 stories · 1 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Timeline/Timeline.stories.tsx">components-timeline · ./src/components/Timeline/Timeline.stories.tsx</div>
+    
+    <div class="hint">What happened when, one row each, one cell per year.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-17-components-timeline-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-17-components-timeline-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Timeline/Timeline.tsx::Timeline</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * First and last year on the scale. At most 24 years.
+ */
+from: number
+
+items: TimelineItem[]
+
+/**
+ * What the chart shows, for screen readers.
+ */
+label: string
+
+to: number</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Timeline } from './Timeline';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Rows with an `href` are links.</div>
+              <pre><code>const Default = () =&gt; (
+  &lt;Timeline
+    label=&quot;Service record&quot;
+    from={2008}
+    to={2019}
+    items={[
+      { id: &#39;a&#39;, label: &#39;Off-World&#39;, start: 2008, end: 2012, href: &#39;#a&#39; },
+      { id: &#39;b&#39;, label: &#39;Night Shift&#39;, start: 2011, end: 2016, href: &#39;#b&#39; },
+      { id: &#39;c&#39;, label: &#39;Unit&#39;, start: 2018, end: 2019, ongoing: true, href: &#39;#c&#39; },
+    ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Plain</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">Without links the rows only show.</div>
+              <pre><code>const Plain = () =&gt; (
+  &lt;Timeline
+    label=&quot;Service record&quot;
+    from={2008}
+    to={2019}
+    items={meta.args.items.map(({ href: _, ...item }) =&gt; item)}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `meta` could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-tube"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Tube">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Tube</h2>
+      <div class="badges">
+        <label for="c-18-components-tube-props" class="badge ok as-toggle">3 prop types</label>
+        
+        <label for="c-18-components-tube-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Tube/Tube.stories.tsx">components-tube · ./src/components/Tube/Tube.stories.tsx</div>
+    
+    <div class="hint">A picture tube around a screen: the glow behind the content, the glass in front of it.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-18-components-tube-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-18-components-tube-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Tube/Tube.tsx::Tube</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>children: ReactNode
+
+/**
+ * Fills the parent, which needs a height.
+ */
+className?: string
+
+/**
+ * Color mode of everything inside. Defaults to `green`.
+ */
+tone?: &quot;green&quot; | &quot;cyan&quot; | &quot;mono&quot; = &#39;green&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { DataList } from '../DataList';
+import { LedText } from '../LedText';
+import { Tube } from './Tube';
+import { record } from '../../docs/examples/caseFile';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;Tube&gt;
+    &lt;div className=&quot;flex h-full flex-col justify-center gap-xxl p-xxxl&quot;&gt;
+      &lt;LedText board&gt;Tube&lt;/LedText&gt;
+      &lt;DataList title={record.title} rows={record.rows.slice(0, 5)} /&gt;
+    &lt;/div&gt;
+  &lt;/Tube&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Cyan</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Cyan = () =&gt; (
+  &lt;Tube tone=&quot;cyan&quot;&gt;
+    &lt;div className=&quot;flex h-full flex-col justify-center gap-xxl p-xxxl&quot;&gt;
+      &lt;LedText board&gt;Tube&lt;/LedText&gt;
+      &lt;DataList title={record.title} rows={record.rows.slice(0, 5)} /&gt;
+    &lt;/div&gt;
+  &lt;/Tube&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mono</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Mono: one hue from black to white.</div>
+              <pre><code>const Mono = () =&gt; (
+  &lt;Tube tone=&quot;mono&quot;&gt;
+    &lt;div className=&quot;flex h-full flex-col justify-center gap-xxl p-xxxl&quot;&gt;
+      &lt;LedText board&gt;Tube&lt;/LedText&gt;
+      &lt;DataList title={record.title} rows={record.rows.slice(0, 5)} /&gt;
+    &lt;/div&gt;
+  &lt;/Tube&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Nothing on: the haze, the burned-in frames and the rim of the glass.</div>
+              <pre><code>const Empty = () =&gt; &lt;Tube&gt;{null}&lt;/Tube&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-wipe"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Wipe">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Wipe</h2>
+      <div class="badges">
+        <label for="c-19-components-wipe-props" class="badge ok as-toggle">6 prop types</label>
+        
+        <label for="c-19-components-wipe-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Wipe/Wipe.stories.tsx">components-wipe · ./src/components/Wipe/Wipe.stories.tsx</div>
+    
+    <div class="hint">Two versions of one picture. The handle between them moves. Above the scan lines of the screen, like every picture of work.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-19-components-wipe-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-19-components-wipe-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">6 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Wipe/Wipe.tsx::Wipe</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Right picture, the same size.
+ */
+after: ReactNode
+
+afterLabel: string
+
+/**
+ * Left picture, lies under the other one and sets the size.
+ */
+before: ReactNode
+
+/**
+ * One or two words over each side, Title Case.
+ */
+beforeLabel: string
+
+className?: string
+
+/**
+ * What the handle does, for screen readers: &quot;Show more of the drawing or of the screen&quot;.
+ */
+label: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Bitmap } from '../Bitmap';
+import { Wipe } from './Wipe';
+import { photosA } from '../../docs/examples/caseFile';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;Wipe
+    label=&quot;Show more of the coarse or of the fine picture&quot;
+    beforeLabel=&quot;Coarse&quot;
+    afterLabel=&quot;Fine&quot;
+    before={&lt;Bitmap {...photosA.front} dot={8} className=&quot;h-96 w-full&quot; /&gt;}
+    after={&lt;Bitmap {...photosA.front} className=&quot;h-96 w-full&quot; /&gt;}
+    className=&quot;max-w-width14&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+    </div>
+    
+    <h2 class="section-title">Unattached Docs</h2>
+    <div class="grid" role="list">
+      
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Home</h2>
+      <div class="badges">
+        
+        <label for="doc-0-home-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/docs/Home.mdx">home--docs · ./src/docs/Home.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-0-home-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta, Unstyled } from &#39;@storybook/addon-docs/blocks&#39;;
+import { Homepage } from &#39;./home/Homepage&#39;;
+
+&lt;Meta title=&quot;Home&quot; /&gt;
+
+&lt;Unstyled&gt;
+  &lt;Homepage /&gt;
+&lt;/Unstyled&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+    </div>
+    
+  </div>
+</main>
+</body>
+</html>  

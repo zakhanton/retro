@@ -1,0 +1,117 @@
+{
+  "components": {
+    "components-formgrid": {
+      "id": "components-formgrid",
+      "path": "./src/components/FormGrid/FormGrid.stories.tsx",
+      "name": "FormGrid",
+      "description": "Ruled form on 48 columns. Cells share their lines.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FormGrid",
+        "exportName": "FormGrid",
+        "filePath": "src/components/FormGrid/FormGrid.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "`FormCell`s, in reading order.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormGridProps",
+              "fileName": "src/components/FormGrid/FormGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormGridProps",
+                "fileName": "src/components/FormGrid/FormGrid.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the form, for screen readers.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormGridProps",
+              "fileName": "src/components/FormGrid/FormGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormGridProps",
+                "fileName": "src/components/FormGrid/FormGrid.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormGridProps",
+              "fileName": "src/components/FormGrid/FormGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormGridProps",
+                "fileName": "src/components/FormGrid/FormGrid.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "`FormCell`s, in reading order.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Name of the form, for screen readers.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

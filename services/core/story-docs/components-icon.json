@@ -1,0 +1,54 @@
+{
+  "components": {
+    "components-icon": {
+      "id": "components-icon",
+      "name": "Icon",
+      "path": "./src/components/Icon/Icon.stories.tsx",
+      "import": "import { Icon } from './Icon';",
+      "stories": {
+        "components-icon--default": {
+          "id": "components-icon--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Icon name=\"cross\" dot={4} />;",
+          "template": [
+            "const Default = () => <Icon",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"cross\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "dot",
+              "text": " dot={4}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "dot"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-icon--all": {
+          "id": "components-icon--all",
+          "name": "All",
+          "snippet": "const All = () => (\n  <ul className=\"flex flex-wrap gap-xxl\">\n    {iconNames.map((name) => (\n      <li key={name} className=\"flex flex-col items-center gap-m text-body text-on-surface-muted\">\n        <span className=\"flex h-12 items-center\">\n          <Icon name={name} dot={4} className=\"text-on-surface\" />\n        </span>\n        {name}\n      </li>\n    ))}\n  </ul>\n);",
+          "template": [
+            "const All = () => (\n  <ul className=\"flex flex-wrap gap-xxl\">\n    {iconNames.map((name) => (\n      <li key={name} className=\"flex flex-col items-center gap-m text-body text-on-surface-muted\">\n        <span className=\"flex h-12 items-center\">\n          <Icon name={name} dot={4} className=\"text-on-surface\" />\n        </span>\n        {name}\n      </li>\n    ))}\n  </ul>\n);"
+          ],
+          "description": "The whole set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

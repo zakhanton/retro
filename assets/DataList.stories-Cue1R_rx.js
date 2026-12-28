@@ -1,0 +1,9 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{T as o}from"./iframe-CJneQKV8.js";import{n as e,t}from"./spec-DGVJAXWM.js";import{L as i,R as a,r,s}from"./caseFile-pQ6MgIcL.js";import{n as c,t as l}from"./DataList.spec-BOQQBwgC.js";var u,d,f,p,m,h;function g(){return(g=n((()=>{t(),r(),a(),c(),u=o(),d={title:`Components/DataList`,component:i,parameters:{docs:{description:{component:e(l)}}},args:s},f={},p={args:{title:void 0,rows:[{label:`Arrest Number`,value:`40122`},{label:`Offworld Status`,value:`Active`}]}},m={render:n=>u.jsx(`div`,{className:`w-60`,children:u.jsx(i,{...n,rows:n.rows.slice(0,5)})})},h=[`Default`,`Short`,`Narrow`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{}`,...f.parameters?.docs?.source},description:{story:`With a title, a continued value ("Defence Prog.") and a blank line between groups.`,...f.parameters?.docs?.description}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  args: { title: undefined, rows: [{ label: 'Arrest Number', value: '40122' }, { label: 'Offworld Status', value: 'Active' }] },
+}`,...p.parameters?.docs?.source},description:{story:`A few rows without a title.`,...p.parameters?.docs?.description}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  render: (args) => (
+    <div className="w-60">
+      <DataList {...args} rows={args.rows.slice(0, 5)} />
+    </div>
+  ),
+}`,...m.parameters?.docs?.source},description:{story:`Narrow: a value that doesn't fit moves under its label.`,...m.parameters?.docs?.description}}}})))()}g();export{f as Default,m as Narrow,p as Short,h as __namedExportsOrder,d as default};

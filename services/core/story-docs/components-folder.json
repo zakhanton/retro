@@ -1,0 +1,286 @@
+{
+  "components": {
+    "components-folder": {
+      "id": "components-folder",
+      "name": "Folder",
+      "path": "./src/components/Folder/Folder.stories.tsx",
+      "import": "import { Folder } from './Folder';\nimport { photosA } from '../../docs/examples/caseFile';",
+      "stories": {
+        "components-folder--default": {
+          "id": "components-folder--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Folder\n    number=\"03\"\n    title=\"Nexus\"\n    text=\"A test that takes twenty questions, and the room it happens in.\"\n    years=\"2019–2021\"\n    role=\"Product Designer\"\n    cover={photosA.front.src}\n    href=\"#nexus\"\n    className=\"max-w-width35\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Folder",
+            {
+              "kind": "attr",
+              "arg": "number",
+              "text": "\n    number=\"03\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Nexus\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": "\n    text=\"A test that takes twenty questions, and the room it happens in.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "years",
+              "text": "\n    years=\"2019–2021\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": "\n    role=\"Product Designer\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cover",
+              "text": "\n    cover={photosA.front.src}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": "\n    href=\"#nexus\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-width35\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "number",
+                "title",
+                "text",
+                "years",
+                "role",
+                "cover",
+                "href",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-folder--wide": {
+          "id": "components-folder--wide",
+          "name": "Wide",
+          "snippet": "const Wide = () => (\n  <Folder\n    number=\"03\"\n    title=\"Nexus\"\n    text=\"A test that takes twenty questions, and the room it happens in.\"\n    years=\"2019–2021\"\n    role=\"Product Designer\"\n    cover={photosA.front.src}\n    href=\"#nexus\"\n    className={undefined}\n    wide\n  />\n);",
+          "template": [
+            "const Wide = () => (\n  <Folder",
+            {
+              "kind": "attr",
+              "arg": "number",
+              "text": "\n    number=\"03\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Nexus\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": "\n    text=\"A test that takes twenty questions, and the room it happens in.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "years",
+              "text": "\n    years=\"2019–2021\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": "\n    role=\"Product Designer\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cover",
+              "text": "\n    cover={photosA.front.src}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": "\n    href=\"#nexus\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "wide",
+              "text": "\n    wide",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "number",
+                "title",
+                "text",
+                "years",
+                "role",
+                "cover",
+                "href",
+                "className",
+                "wide"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`wide`: the label beside the picture, for the first folder of a shelf."
+        },
+        "components-folder--shelf": {
+          "id": "components-folder--shelf",
+          "name": "Shelf",
+          "snippet": "const Shelf = () => <div className=\"grid grid-cols-1 gap-xl cq-md:grid-cols-2\">\n  <Folder\n    number=\"03\"\n    title=\"Nexus\"\n    text=\"A test that takes twenty questions, and the room it happens in.\"\n    years=\"2019–2021\"\n    role=\"Product Designer\"\n    cover={photosA.front.src}\n    href=\"#nexus\"\n    className=\"max-w-width35\"\n  />\n  <Folder\n    years=\"2019–2021\"\n    role=\"Product Designer\"\n    href=\"#nexus\"\n    className=\"max-w-width35\"\n    number=\"04\"\n    title=\"Spinner\"\n    text=\"Short.\"\n    cover={photosA.profile.src}\n  />\n</div>;",
+          "template": [
+            "const Shelf = () => <div className=\"grid grid-cols-1 gap-xl cq-md:grid-cols-2\">\n  <Folder",
+            {
+              "kind": "attr",
+              "arg": "number",
+              "text": "\n    number=\"03\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Nexus\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": "\n    text=\"A test that takes twenty questions, and the room it happens in.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "years",
+              "text": "\n    years=\"2019–2021\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": "\n    role=\"Product Designer\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cover",
+              "text": "\n    cover={photosA.front.src}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": "\n    href=\"#nexus\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-width35\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "number",
+                "title",
+                "text",
+                "years",
+                "role",
+                "cover",
+                "href",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n  <Folder",
+            {
+              "kind": "attr",
+              "arg": "years",
+              "text": "\n    years=\"2019–2021\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": "\n    role=\"Product Designer\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": "\n    href=\"#nexus\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-width35\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "number",
+                "title",
+                "text",
+                "cover",
+                "years",
+                "role",
+                "href",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    number=\"04\"\n    title=\"Spinner\"\n    text=\"Short.\"\n    cover={photosA.profile.src}\n  />\n</div>;"
+          ],
+          "description": "Folders stand in a grid and share the height of their row."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

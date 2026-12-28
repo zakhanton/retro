@@ -1,0 +1,189 @@
+{
+  "components": {
+    "components-scanstrip": {
+      "id": "components-scanstrip",
+      "path": "./src/components/ScanStrip/ScanStrip.stories.tsx",
+      "name": "ScanStrip",
+      "description": "A row of equal scan cells under a thin header, such as ten fingerprints.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ScanStrip",
+        "exportName": "ScanStrip",
+        "filePath": "src/components/ScanStrip/ScanStrip.tsx",
+        "props": {
+          "scans": {
+            "name": "scans",
+            "required": true,
+            "type": {
+              "name": "Scan[]",
+              "element": {
+                "name": "Scan"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScanStripProps",
+              "fileName": "src/components/ScanStrip/ScanStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScanStripProps",
+                "fileName": "src/components/ScanStrip/ScanStrip.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the strip, for screen readers.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScanStripProps",
+              "fileName": "src/components/ScanStrip/ScanStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScanStripProps",
+                "fileName": "src/components/ScanStrip/ScanStrip.tsx"
+              }
+            ]
+          },
+          "selected": {
+            "name": "selected",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Index of the selected scan.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScanStripProps",
+              "fileName": "src/components/ScanStrip/ScanStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScanStripProps",
+                "fileName": "src/components/ScanStrip/ScanStrip.tsx"
+              }
+            ]
+          },
+          "onSelect": {
+            "name": "onSelect",
+            "required": false,
+            "type": {
+              "name": "(index: number) => void"
+            },
+            "description": "Makes the scans selectable.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScanStripProps",
+              "fileName": "src/components/ScanStrip/ScanStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScanStripProps",
+                "fileName": "src/components/ScanStrip/ScanStrip.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScanStripProps",
+              "fileName": "src/components/ScanStrip/ScanStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScanStripProps",
+                "fileName": "src/components/ScanStrip/ScanStrip.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "scans": {
+          "name": "scans",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "Scan[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Scan"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Scan[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Name of the strip, for screen readers.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "selected": {
+          "name": "selected",
+          "description": "Index of the selected scan.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "Makes the scans selectable.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(index: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(index: number) => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
